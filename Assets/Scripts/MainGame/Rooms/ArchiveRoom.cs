@@ -1,16 +1,43 @@
 using UnityEngine;
 
-public class ArchiveRoom : MonoBehaviour
+public class ArchiveRoom : Room
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public int extraDocuments = 3;            
+    public bool refreshEachVisit = false;     // false = one shared pool of 3; true = a fresh 3 every time they enter
+
+    int remaining;
+
+    void Awake()
     {
-        
+        remaining = extraDocuments;
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void Reset()
     {
-        
+        base.Reset();
+        roomName = "Archive Room";
+        gizmoColour = Color.magenta;
+    }
+
+    protected override void OnPlayerEnter()
+    {
+        base.OnPlayerEnter();   // normal restriction 
+
+        if (refreshEachVisit) remaining = extraDocuments;//can change so player can only have extra reviews once
+        GameManager.Instance.SetBonusReviews(remaining);
+        Debug.Log("Archive bonus active: " + remaining + " extra document(s)");
+    }
+
+    protected override void OnPlayerExit()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm != null)
+        {
+            remaining = gm.bonusReviews;     // remember what wasn't used
+            gm.SetBonusReviews(0);           // the bonus only works inside the room
+            if (gm.IsWorking) gm.SetWorking(false);   // close the desk, since the extra papers are gone
+        }
+
+        base.OnPlayerExit();
     }
 }

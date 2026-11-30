@@ -9,10 +9,14 @@ public class SuspicionMeter : MonoBehaviour
     public float workSpeed = 0.15f;
 
     [Range(0f, 1f)] public float suspicion;
-    public bool caught;
+    public bool caught => GameManager.Instance != null && GameManager.Instance.IsGameOver;
 
     private CameraBehaviour[] cameras;
     private WorkStation[] desks;
+
+
+
+
 
     void Start()
     {
@@ -38,7 +42,6 @@ public class SuspicionMeter : MonoBehaviour
         // There is no automatic decrease when the player is hiding.
         suspicion = Mathf.Clamp01(suspicion);
         UpdateSegments();
-        CheckIfCaught();
     }
 
     bool IsPlayerWorking()
@@ -65,22 +68,18 @@ public class SuspicionMeter : MonoBehaviour
 
         suspicion = Mathf.Clamp01(suspicion + amount);
         UpdateSegments();
-        CheckIfCaught();
     }
 
-    void CheckIfCaught()
+
+    //specific for the server room, to max out suspicion
+    public void SetSuspicion(float value)
     {
-        if (suspicion >= 1f && !caught)
-        {
-            caught = true;
-            Debug.Log("CAUGHT!");
+        if (caught) return;
 
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.PlayerCaught();
-            }
-        }
+        suspicion = Mathf.Clamp01(value);
+        UpdateSegments();
     }
+
 
     void UpdateSegments()
     {

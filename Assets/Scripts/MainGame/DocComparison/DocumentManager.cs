@@ -28,15 +28,23 @@ public class DocumentManager : MonoBehaviour
     //function to open when player goes to work
     public void OpenDesk()
     {
-        int needed = Mathf.Min(documents.Length, GameManager.Instance.docsToReview);// checks the minimum amount of documents needed to be instanciated
+        int needed = Mathf.Min(documents.Length, GameManager.Instance.ReviewAvailable);
 
-        // papers already on the desk keep their documents
-        for (int i = 0; i < documents.Length && CountOnDesk() < needed; i++)
+        // hide papers beyond what's available
+        for (int i = documents.Length - 1; i >= 0 && CountOnDesk() > needed; i--)
         {
-            if (!dealt[i]) Deal(i);// instanciates the need amount of docs based on the number of docs collected
+            if (dealt[i]) { dealt[i] = false; documents[i].gameObject.SetActive(false); }
         }
 
-        if (current == null) SelectDefault();
+        // papers already on the desk keep their documents; deal more if needed
+        for (int i = 0; i < documents.Length && CountOnDesk() < needed; i++)
+        {
+            if (!dealt[i]) Deal(i);
+        }
+
+        // make sure the selected paper is still on the desk
+        int idx = System.Array.IndexOf(documents, current);
+        if (current == null || idx < 0 || !dealt[idx]) SelectDefault();
     }
 
     public void KeepCurrent()
@@ -70,7 +78,7 @@ public class DocumentManager : MonoBehaviour
 
         // documents already on the desk (the decided paper no longer counts)
         //loop to continuiosly add docs based on if there are more documents for the player to review
-        if (CountOnDesk() < GameManager.Instance.docsToReview)
+        if (CountOnDesk() < GameManager.Instance.ReviewAvailable)
             Deal(idx);
 
         SelectDefault();

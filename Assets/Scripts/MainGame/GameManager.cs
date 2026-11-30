@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-public enum GameState { Playing, Working, GameOver, Won, Pause }
-//script going to be dealing with rules and controlling game state
 
 
 //enums for room types and restrictions
-public enum roomRestrictions {None = 0, Work = 1, Sprint = 2, Collect = 4 }
+[System.Flags] public enum roomRestrictions {None = 0, Work = 1, Sprint = 2, Collect = 4 }
+public enum GameState { Playing, Working, GameOver, Won, Pause }
 
 public class GameManager : MonoBehaviour
 {
@@ -25,7 +24,17 @@ public class GameManager : MonoBehaviour
     public bool IsWorking { get; private set; }
     public bool IsUsingKeypad { get; private set; }   // true while a door keypad is open (player stands still)
 
+    //stuff for rooms
+    public int bonusReviews { get; private set; } // for the archive room
 
+    //security and server room
+    public bool roomTimerActive { get; private set; }
+    public float roomTimeRemaining { get; private set; }
+    public string roomTimerLabel { get; private set; }
+    // alarm: guards will link to this later
+    public bool AlarmActive { get; private set; }
+    public Vector2 AlarmPosition { get; private set; }
+    public event System.Action<Vector2> AlarmRaised;
 
 
     // counters, not bools, so overlapping rooms can't unblock each other by mistake
@@ -34,7 +43,7 @@ public class GameManager : MonoBehaviour
     public bool CanWork => workBlocks == 0;      // covers both using the desk and reviewing documents
     public bool CanSprint => sprintBlocks == 0;
     public bool CanCollect => collectBlocks == 0;
-
+    public int ReviewAvailable => docsToReview + bonusReviews;//everything player can check in papers please, their collected plus bonus from the archive room
 
 
     //public GameState State { get; private set; } = GameState.Playing;
@@ -92,6 +101,38 @@ public class GameManager : MonoBehaviour
         if (gameOver) open = false;
         IsUsingKeypad = open;
     }
+    
+    //for Archive room, adding bonus papers for player to review
+    public void SetBonusReviews(int amount)
+    {
+        bonusReviews = Mathf.Max(0, amount);
+    }
+
+    //function that uses the archives docs first then goes into the players docs
+    bool ConsumeReview()
+    {
+        if (bonusReviews > 0) { bonusReviews--; return true; }
+        if (docsToReview > 0) { docsToReview--; return true; }
+        return false;
+    }
+
+    //set room timer for security/server room
+    public void SetRoomTimer(string label, float remaining)
+    {
+        roomTimerActive = true;
+        roomTimerLabel = label;
+        roomTimeRemaining = remaining;
+    }
+
+    public void ClearRoomTimer() => roomTimerActive = false;
+
+    public void RaiseAlarm(Vector2 position)
+    {
+        if (AlarmActive) return;
+        AlarmActive = true;
+        AlarmPosition = position;
+        AlarmRaised?.Invoke(position);
+    }
 
     void Win()
     {
@@ -115,17 +156,14 @@ public class GameManager : MonoBehaviour
 
     public bool KeepDocument()
     {
-        if (docsToReview <= 0) { return false; }
-        docsToReview--;
+        if (!ConsumeReview()) return false;
         docsKept++;
         return true;
     }
 
     public bool DiscardDocument()
     {
-        if (docsToReview <= 0) { return false; }
-        docsToReview--;
-        return true;
+        return ConsumeReview();
     }
 
 
