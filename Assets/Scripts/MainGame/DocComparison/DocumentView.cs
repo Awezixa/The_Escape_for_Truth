@@ -21,7 +21,7 @@ public class DocumentView : MonoBehaviour
     public EDocumentType documentType { get; private set; }
     public SpriteRenderer documentSprite;
 
-
+    public Vector2 SpawnPosition { get; private set; }
     Vector2 startPosition;
     bool startSaved;
 
@@ -34,6 +34,7 @@ public class DocumentView : MonoBehaviour
         if (!startSaved)
         {
             startPosition = rt.anchoredPosition;
+            SpawnPosition = rt.anchoredPosition;
             startSaved = true;
         }
 

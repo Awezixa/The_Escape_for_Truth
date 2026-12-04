@@ -4003,6 +4003,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DisplayText
   documentCount: {fileID: 1148581271}
   reviewCount: {fileID: 0}
+  timerText: {fileID: 0}
 --- !u!1 &495789906
 GameObject:
   m_ObjectHideFlags: 0
@@ -4369,7 +4370,7 @@ Camera:
   m_Depth: 1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 6015
+    m_Bits: 22399
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -7535,6 +7536,8 @@ MonoBehaviour:
   roomName: Room
   restrictions: 0
   gizmoColour: {r: 0, g: 1, b: 1, a: 1}
+  extraDocuments: 3
+  refreshEachVisit: 0
 --- !u!61 &830289159
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8706,6 +8709,9 @@ MonoBehaviour:
   catchDistance: 0.8
   patrol: {fileID: 912037719}
   pursue: {fileID: 912037720}
+  searchTime: 5
+  lookAngle: 60
+  lookSweeps: 2
 --- !u!61 &912037722
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9086,6 +9092,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DraggableDocument
   finalScale: 1
+  screenArea: {fileID: 0}
+  keepFullyInside: 0
+  returnSpeed: 3000
 --- !u!1 &960370524
 GameObject:
   m_ObjectHideFlags: 0
@@ -10497,6 +10506,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DraggableDocument
   finalScale: 1
+  screenArea: {fileID: 0}
+  keepFullyInside: 0
+  returnSpeed: 3000
 --- !u!114 &1197142191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11493,7 +11505,6 @@ MonoBehaviour:
   riseSpeed: 0.4
   workSpeed: 0.15
   suspicion: 0
-  caught: 0
 --- !u!1 &1343434397
 GameObject:
   m_ObjectHideFlags: 0
@@ -16482,6 +16493,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DraggableDocument
   finalScale: 1
+  screenArea: {fileID: 0}
+  keepFullyInside: 0
+  returnSpeed: 3000
 --- !u!1001 &1702345479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17287,6 +17301,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DraggableDocument
   finalScale: 1
+  screenArea: {fileID: 0}
+  keepFullyInside: 0
+  returnSpeed: 3000
 --- !u!1 &1857215330
 GameObject:
   m_ObjectHideFlags: 0

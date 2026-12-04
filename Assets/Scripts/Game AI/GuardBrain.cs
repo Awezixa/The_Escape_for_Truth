@@ -6,7 +6,7 @@ public class GuardBrain : MonoBehaviour
     public float fieldOfView = 70f;      // total cone angle in degrees
     public LayerMask obstacleMask;       // tick Walls
 
-    [Range(0f, 1f)] public float chaseThreshold = 0.7f;   // suspicion needed before this guard chases
+    [Range(0f, 1f)] public float chaseThreshold = 0.6f;   // suspicion needed before this guard chases
     public float catchDistance = 0.5f;                    // how close counts as caught
 
     [SerializeField] WaypointFollow patrol;
@@ -15,6 +15,16 @@ public class GuardBrain : MonoBehaviour
     Transform player;
     SuspicionMeter meter;
     Vector2 lastPos;
+
+    //for pause and look around for player after leaving chase
+    public float searchTime = 5f;     // seconds spent looking around in place
+    public float lookAngle = 60f;     // how far the guard turns to each side
+    public int lookSweeps = 2;
+    bool wasChasing;
+    float searchTimer;
+    float searchBaseAngle;
+
+
 
     void Start()
     {
@@ -37,24 +47,35 @@ public class GuardBrain : MonoBehaviour
 
         Vector2 pos = transform.position;
 
-        // while patrolling, face the way we're walking (PursuePlayer rotates us while chasing)
-        if (!pursue.inChase)
+        // the chase just ended (the player got away): stop and look around
+        if (wasChasing && !pursue.inChase)
         {
-            Vector2 delta = pos - lastPos; //calc distance from pursue position to original follow position
+            searchTimer = searchTime;
+            searchBaseAngle = transform.eulerAngles.z;
+        }
+        wasChasing = pursue.inChase;
+
+        // while patrolling, face the way we're walking
+        if (!pursue.inChase && searchTimer <= 0f)
+        {
+            Vector2 delta = pos - lastPos;
             if (delta.sqrMagnitude > 0.00001f)
                 transform.rotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.right, delta));
         }
         lastPos = pos;
 
-        // start the chase: suspicious enough AND the player is in our cone
+
         if (!pursue.inChase && meter.suspicion >= chaseThreshold && CanSeePlayer())
         {
             pursue.inChase = true;
+            searchTimer = 0f;   // stop searching, we found them
             Debug.Log(name + " is pursuing the player!");
         }
 
-        // only one of the two movement scripts runs at a time
-        patrol.enabled = !pursue.inChase;
+        if (searchTimer > 0f) LookAround();
+
+        // patrol only runs when we're neither chasing nor searching
+        patrol.enabled = !pursue.inChase && searchTimer <= 0f;
 
         // caught
         if (pursue.inChase && Vector2.Distance(pos, player.position) <= catchDistance)
@@ -62,6 +83,13 @@ public class GuardBrain : MonoBehaviour
             GameManager.Instance.PlayerCaught();
         }
     }
+
+
+
+
+
+
+
 
     bool CanSeePlayer()
     {
@@ -74,6 +102,29 @@ public class GuardBrain : MonoBehaviour
         // a wall between us blocks the view
         return !Physics2D.Raycast(transform.position, toPlayer.normalized, dist, obstacleMask);
     }
+
+    void LookAround()
+    {
+        searchTimer -= Time.deltaTime;
+
+        float t = Mathf.Clamp01(1f - searchTimer / searchTime);   // 0 at the start of the search, 1 at the end
+        float angle = searchBaseAngle + Mathf.Sin(t * Mathf.PI * 2f * lookSweeps) * lookAngle;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);     // the vision cone turns with it
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // select the guard in the Scene view to see its cone edges
     void OnDrawGizmosSelected()

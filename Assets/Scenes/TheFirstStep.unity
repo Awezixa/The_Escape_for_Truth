@@ -2858,7 +2858,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 912037714}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3e20dc1de2e47743acb82e340997780, type: 3}
   m_Name: 
@@ -2905,6 +2905,9 @@ MonoBehaviour:
   catchDistance: 0.8
   patrol: {fileID: 912037719}
   pursue: {fileID: 912037720}
+  searchTime: 5
+  lookAngle: 60
+  lookSweeps: 2
 --- !u!61 &912037722
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3373,7 +3376,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.5899476, y: -0.045035362}
+  m_Offset: {x: 0.77497435, y: -0.045035362}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3383,7 +3386,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.3707922, y: 4.1059904}
+  m_Size: {x: 3.0007386, y: 4.1059904}
   m_EdgeRadius: 0
 --- !u!1 &1232445203
 GameObject:
@@ -4478,7 +4481,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4063344936204296795, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalScale.x
@@ -4604,7 +4607,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4883643837632902978, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4764,6 +4767,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1118608300}
     m_Modifications:
+    - target: {fileID: 391966085209310141, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
+      propertyPath: m_Size.y
+      value: 2.847649
+      objectReference: {fileID: 0}
+    - target: {fileID: 391966085209310141, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.31558698
+      objectReference: {fileID: 0}
+    - target: {fileID: 4670038711217581636, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
+      propertyPath: m_Size.y
+      value: 2.474321
+      objectReference: {fileID: 0}
+    - target: {fileID: 4670038711217581636, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.2578395
+      objectReference: {fileID: 0}
     - target: {fileID: 7014362661789047147, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.4
