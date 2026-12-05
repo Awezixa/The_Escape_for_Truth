@@ -960,7 +960,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!1 &79591309
 GameObject:
   m_ObjectHideFlags: 0
@@ -3087,7 +3086,7 @@ MonoBehaviour:
   sprintSpeed: 2
   facing: {x: 1, y: 0}
   worldMin: {x: -40, y: -40}
-  worldMax: {x: 40, y: 40}
+  worldMax: {x: 39, y: 39}
   padding: 0.5
   spriteTransform: {fileID: 535713730}
   spriteAngleOffset: 180
@@ -3832,7 +3831,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &452550783
 SpriteRenderer:
   serializedVersion: 2
@@ -4409,8 +4407,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f07ee95eafbba047ba07bfa3b0d3db8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::cameraFollow
   target: {fileID: 392993110}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -40, y: -40}
+  mapMax: {x: 40, y: 40}
 --- !u!1 &530811645
 GameObject:
   m_ObjectHideFlags: 0
@@ -8707,11 +8709,14 @@ MonoBehaviour:
     m_Bits: 256
   chaseThreshold: 0.7
   catchDistance: 0.8
-  patrol: {fileID: 912037719}
-  pursue: {fileID: 912037720}
+  investigateSpeed: 3.5
+  arriveDistance: 1
+  investigateTimeout: 8
   searchTime: 5
   lookAngle: 60
   lookSweeps: 2
+  patrol: {fileID: 912037719}
+  pursue: {fileID: 912037720}
 --- !u!61 &912037722
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10938,6 +10943,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   target: {fileID: 0}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -20, y: -20}
+  mapMax: {x: 20, y: 20}
 --- !u!114 &1232445205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11505,6 +11514,7 @@ MonoBehaviour:
   riseSpeed: 0.4
   workSpeed: 0.15
   suspicion: 0
+  guardRiseSpeed: 0.2
 --- !u!1 &1343434397
 GameObject:
   m_ObjectHideFlags: 0
@@ -12986,7 +12996,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1491037714
 SpriteRenderer:
   serializedVersion: 2
@@ -13138,7 +13147,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1491675542
 SpriteRenderer:
   serializedVersion: 2
@@ -15610,7 +15618,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1574448327
 SpriteRenderer:
   serializedVersion: 2

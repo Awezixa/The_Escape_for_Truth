@@ -358,7 +358,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 69837606}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
+  m_Script: {fileID: 11500000, guid: 49102edfb61d8ab458a6bf6c6e8739b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
   suspicionWhenSeen: 0.15
@@ -2441,6 +2441,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   target: {fileID: 1197424465}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -20, y: -20}
+  mapMax: {x: 20, y: 20}
 --- !u!1 &530811645
 GameObject:
   m_ObjectHideFlags: 0
@@ -3290,7 +3294,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1197424462}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -3415,12 +3419,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1232445203}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f07ee95eafbba047ba07bfa3b0d3db8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
   target: {fileID: 1197424465}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -20, y: -20}
+  mapMax: {x: 20, y: 20}
 --- !u!114 &1232445205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3831,7 +3839,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1491675540}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
+  m_Script: {fileID: 11500000, guid: 49102edfb61d8ab458a6bf6c6e8739b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
   suspicionWhenSeen: 0.15

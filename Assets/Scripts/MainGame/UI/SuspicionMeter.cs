@@ -14,7 +14,7 @@ public class SuspicionMeter : MonoBehaviour
     private CameraBehaviour[] cameras;
     private WorkStation[] desks;
 
-
+    public float guardRiseSpeed = 0.2f;   // camera is 0.4, so a guard is half as fast
 
 
 
@@ -105,6 +105,11 @@ public class SuspicionMeter : MonoBehaviour
         UpdateSegments();
     }
 
+    // called every frame a guard can see the player
+    public void SeenByGuard()
+    {
+        AddSuspicion(guardRiseSpeed * Time.deltaTime);
+    }
 
 
 }

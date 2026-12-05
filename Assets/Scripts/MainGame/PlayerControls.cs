@@ -61,7 +61,7 @@ public class PlayerControls : MonoBehaviour
             facing = new Vector2(inputX, inputY).normalized;
         }
 
-        moveDir = new Vector2(inputX, inputY);
+        moveDir = Vector2.ClampMagnitude(new Vector2(inputX, inputY), 1f);
         RotateSprite();
     }
 

@@ -535,7 +535,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!1 &97748693
 GameObject:
   m_ObjectHideFlags: 0
@@ -1302,11 +1301,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a05d6bd822d9b04d82a6c7248a55070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleDoor
-  plates:
-  - {fileID: 1240248954}
-  doorBlocker: {fileID: 1874021658}
-  doorSprite: {fileID: 1874021656}
-  stayOpen: 1
 --- !u!61 &192575628
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2004,7 +1998,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &452550783
 SpriteRenderer:
   serializedVersion: 2
@@ -4321,19 +4314,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.64564246
+      value: 0.28777322
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.6765661
+      value: 0.28130773
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.4535
+      value: -10.0063
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.775
+      value: 6.8219
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4367,6 +4360,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_Size.x
+      value: 10.109653
+      objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_Size.y
+      value: 10.447763
+      objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.044511795
+      objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.0683043
+      objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 9.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 10.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 8915758008075174845, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7612868837134476935, guid: 041579cdaa6cd1b4fa374b3fe50e752e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5041,6 +5062,10 @@ PrefabInstance:
     - target: {fileID: 95175522196505486, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 259669454361208588, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 493433484699325549, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
       propertyPath: m_Name
@@ -5914,7 +5939,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1491037714
 SpriteRenderer:
   serializedVersion: 2
@@ -6066,7 +6090,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1491675542
 SpriteRenderer:
   serializedVersion: 2
@@ -8156,7 +8179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1574448327
 SpriteRenderer:
   serializedVersion: 2
