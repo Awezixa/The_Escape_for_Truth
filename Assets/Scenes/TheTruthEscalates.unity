@@ -535,6 +535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
+  suspicionWhenSeen: 0.15
 --- !u!1 &97748693
 GameObject:
   m_ObjectHideFlags: 0
@@ -1301,6 +1302,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a05d6bd822d9b04d82a6c7248a55070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleDoor
+  plates: []
+  doorBlocker: {fileID: 0}
+  doorSprite: {fileID: 0}
+  stayOpen: 1
 --- !u!61 &192575628
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1363,6 +1368,63 @@ Transform:
   - {fileID: 1874021657}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -89.889}
+--- !u!1001 &218535029
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1118608300}
+    m_Modifications:
+    - target: {fileID: 4883643837632902978, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_Name
+      value: Stapler
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.66675
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.05125
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
 --- !u!1001 &300939902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1650,6 +1712,7 @@ MonoBehaviour:
   wallMask:
     serializedVersion: 2
     m_Bits: 256
+  minHoldDistance: 0.3
   throwDistance: 4
   throwSpeed: 7
   momentum: 0.5
@@ -1998,6 +2061,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
+  suspicionWhenSeen: 0.15
 --- !u!212 &452550783
 SpriteRenderer:
   serializedVersion: 2
@@ -2414,6 +2478,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   target: {fileID: 392993110}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -20, y: -20}
+  mapMax: {x: 20, y: 20}
 --- !u!1 &535713729
 GameObject:
   m_ObjectHideFlags: 0
@@ -2949,6 +3017,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4101639870749765530, guid: 452a08912a2a70b47bff36733d318fed, type: 3}
   m_PrefabInstance: {fileID: 687197018}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &769929978 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6730735403554309541, guid: c18e6bb76b01cf242ad839f585607de2, type: 3}
+  m_PrefabInstance: {fileID: 218535029}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &813141001
 GameObject:
@@ -4313,14 +4386,6 @@ PrefabInstance:
       value: Trolley
       objectReference: {fileID: 0}
     - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.28777322
-      objectReference: {fileID: 0}
-    - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.28130773
-      objectReference: {fileID: 0}
-    - target: {fileID: 7554288803046365684, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.0063
       objectReference: {fileID: 0}
@@ -4360,34 +4425,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_Size.x
-      value: 10.109653
-      objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_Size.y
-      value: 10.447763
-      objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.044511795
-      objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.0683043
-      objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 9.87
-      objectReference: {fileID: 0}
-    - target: {fileID: 8604220363974469237, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 10.13
-      objectReference: {fileID: 0}
-    - target: {fileID: 8915758008075174845, guid: 3cc69686c0a22eb4eac139e77255fcc4, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -7612868837134476935, guid: 041579cdaa6cd1b4fa374b3fe50e752e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4526,6 +4563,7 @@ Transform:
   - {fileID: 1585431083}
   - {fileID: 1214210623}
   - {fileID: 1771224662}
+  - {fileID: 769929978}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1147176834
@@ -5113,6 +5151,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   target: {fileID: 0}
+  clampToMap: 1
+  useBoundsFromPlayer: 1
+  mapMin: {x: -20, y: -20}
+  mapMax: {x: 20, y: 20}
 --- !u!114 &1232445205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5592,6 +5634,7 @@ MonoBehaviour:
   riseSpeed: 0.4
   workSpeed: 0.15
   suspicion: 0
+  guardRiseSpeed: 0.2
 --- !u!1 &1383073954
 GameObject:
   m_ObjectHideFlags: 0
@@ -5939,6 +5982,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
+  suspicionWhenSeen: 0.15
 --- !u!212 &1491037714
 SpriteRenderer:
   serializedVersion: 2
@@ -6090,6 +6134,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
+  suspicionWhenSeen: 0.15
 --- !u!212 &1491675542
 SpriteRenderer:
   serializedVersion: 2
@@ -8179,6 +8224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66295427f80234b44a6f1cecd9329c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
+  suspicionWhenSeen: 0.15
 --- !u!212 &1574448327
 SpriteRenderer:
   serializedVersion: 2

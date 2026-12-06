@@ -9,14 +9,17 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: f45e52e944673c142857065a8d919c4f
   - enabled: 1
-    path: Assets/Scenes/TheFirstStep.unity
+    path: Assets/Scenes/Levels/TheFirstStep.unity
+    guid: 33444355a0750cb4d85d6b4ca8a45e9b
+  - enabled: 0
+    path: Assets/Scenes/Levels/TheTruthSeeptThrough.unity
     guid: 7cb5278be9d0bbe4d92150a728029169
   - enabled: 1
     path: Assets/Scenes/ThingsAreChanging.unity
     guid: 5d402804ae9ec44ffbf398b564463560
   - enabled: 1
     path: Assets/Scenes/TheTruthEscalates.unity
-    guid: bee75ee70b7fd66448c940cf04ae83b9
+    guid: fbea71b4162a89742b6c85a1639381e0
   - enabled: 0
     path: Assets/Scenes/Demo scene.unity
     guid: 74d7ff6780fa55646b289b3372de1495

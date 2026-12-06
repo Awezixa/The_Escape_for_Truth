@@ -6,6 +6,7 @@ public class grabAndThrow : MonoBehaviour
     [SerializeField] private float holdDistance = 0.8f;
     [SerializeField] private LayerMask grabMask;   // set in the Inspector: Throwable + the trolley's layer
     [SerializeField] private LayerMask wallMask;   // tick Walls in the Inspector
+    [SerializeField] private float minHoldDistance = 0.3f;   // the held item never sits inside the player
     private float holdRadius = 0.3f;               // set from the held object's size
 
     const string ThrowableTag = "Throwable";
@@ -34,11 +35,7 @@ public class grabAndThrow : MonoBehaviour
 
 void Update()
     {
-        //if (GameManager.Instance.State != GameState.Playing)
-        //{
-        //    playerRb.linearVelocity = Vector2.zero;   // in grabAndThrow, just use: return;
-        //    return;
-        //}
+
 
         Vector2 dir = controls.facing;
 
@@ -88,9 +85,10 @@ void Update()
         if (isThrowable)
         {
             Collider2D col = obj.GetComponent<Collider2D>();
-            holdRadius = Mathf.Max(col.bounds.extents.x, col.bounds.extents.y);   // size of this object
+            holdRadius = Mathf.Max(col.bounds.extents.x, col.bounds.extents.y);   // measure BEFORE the physics is switched off
 
             grabbedRb.bodyType = RigidbodyType2D.Kinematic;
+            grabbedRb.simulated = false;   // no collisions while carried, so it can't shove the player
             obj.transform.position = GetHoldPosition(dir);
             obj.transform.SetParent(transform);
         }
@@ -122,9 +120,17 @@ void Update()
     void throwObj(Vector2 dir)
     {
         grabbedObject.transform.SetParent(null);
-        grabbedObject.transform.position = GetHoldPosition(dir);   // make sure it starts on the player's side of the wall
+
+        // start in front of the player, but if that spot is inside a wall, start from the player's centre
+        Vector2 spawn = GetHoldPosition(dir);
+        if (Physics2D.OverlapCircle(spawn, holdRadius * 0.9f, wallMask))
+            spawn = transform.position;
+        grabbedObject.transform.position = spawn;
+
         grabbedRb.bodyType = RigidbodyType2D.Dynamic;
-        grabbedRb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;   // stops fast throws tunnelling through walls
+        grabbedRb.simulated = true;    // physics back on
+        grabbedRb.position = spawn;
+        grabbedRb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
 
         Vector2 displacement = dir * throwDistance + playerRb.linearVelocity * momentum;
         grabbedRb.linearVelocity = displacement.normalized * throwSpeed;
@@ -137,7 +143,7 @@ void Update()
     {
         RaycastHit2D hit = Physics2D.CircleCast(transform.position, holdRadius, dir, holdDistance, wallMask);
         float dist = hit.collider != null ? hit.distance : holdDistance;
-        return (Vector2)transform.position + dir * dist;
+        return (Vector2)transform.position + dir * Mathf.Max(dist, minHoldDistance);   // never closer than minHoldDistance
     }
 
 

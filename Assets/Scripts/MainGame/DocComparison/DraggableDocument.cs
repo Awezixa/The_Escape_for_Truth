@@ -24,11 +24,12 @@ public class DraggableDocument : MonoBehaviour, IPointerDownHandler, IBeginDragH
 
     void Awake()
     {
-        //getting and establishing of inital spawning positions
         rt = (RectTransform)transform;
         canvas = GetComponentInParent<Canvas>();
         view = GetComponent<DocumentView>();
-        if (!screenArea) screenArea = rt.parent as RectTransform;
+
+        // default to the whole canvas (the screen). The parent can be too small, so papers snapped back after a tiny drag.
+        if (!screenArea && canvas) screenArea = canvas.rootCanvas.transform as RectTransform;
         fallbackSpawn = rt.anchoredPosition;
     }
 
