@@ -358,10 +358,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 69837606}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49102edfb61d8ab458a6bf6c6e8739b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 1ee9bd04058462f4784a103bac695a1e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
+  m_EditorClassIdentifier: Assembly-CSharp::SecretDocument
+  suspicionWhenSeen: 0.4
 --- !u!1 &97748693
 GameObject:
   m_ObjectHideFlags: 0
@@ -990,6 +990,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 452a08912a2a70b47bff36733d318fed, type: 3}
+--- !u!114 &245652556 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4844786948691036755, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f2584353bc82754889616cf5eca79db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LossScreen
 --- !u!1 &247789069
 GameObject:
   m_ObjectHideFlags: 0
@@ -2289,6 +2300,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4659541215c5a854a8f62b383f796e25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaypointPath
+--- !u!114 &444812674 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7018319070567593236, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2961,6 +2983,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &979503824 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5652029423618438489, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1093680217
 GameObject:
   m_ObjectHideFlags: 0
@@ -3128,6 +3161,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 369603253}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1154473920 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7276185066328736258, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &1197142191 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 553726332798627788, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
@@ -3346,6 +3390,7 @@ MonoBehaviour:
   wallMask:
     serializedVersion: 2
     m_Bits: 256
+  minHoldDistance: 0.3
   throwDistance: 4
   throwSpeed: 7
   momentum: 0.5
@@ -3747,9 +3792,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bd1dacb083edd749983c97a13681e83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  lossScreen: {fileID: 245652556}
   docsCollected: 0
   docsKept: 0
   docsToReview: 0
+  reviewLives: 5
   docsNeeded: 1
   papersPleaseUI: {fileID: 790517381}
 --- !u!1 &1451489570
@@ -3954,7 +4001,7 @@ GameObject:
   - component: {fileID: 1491675544}
   - component: {fileID: 1491675543}
   - component: {fileID: 1491675542}
-  - component: {fileID: 1491675541}
+  - component: {fileID: 1491675545}
   m_Layer: 9
   m_Name: Document (1)
   m_TagString: Movable
@@ -3962,19 +4009,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1491675541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1491675540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49102edfb61d8ab458a6bf6c6e8739b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DocumentCollection
-  suspicionWhenSeen: 0.15
 --- !u!212 &1491675542
 SpriteRenderer:
   serializedVersion: 2
@@ -4089,12 +4123,36 @@ Transform:
   m_GameObject: {fileID: 1491675540}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.01, y: -15.33, z: 0}
+  m_LocalPosition: {x: -11.27, y: -15.27, z: 0}
   m_LocalScale: {x: 2.7151055, y: 2.86575, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1491675545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1491675540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb17da78ff165cc44a15da417e8623c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FakeDocument
+  suspicionWhenSeen: 0.3
+--- !u!114 &1524405783 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9043159096677693975, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1532522396
 GameObject:
   m_ObjectHideFlags: 0
@@ -4358,6 +4416,17 @@ Transform:
   - {fileID: 369603253}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1624541088 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4814093759381273068, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+  m_PrefabInstance: {fileID: 4205660650523515765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1626194544
 GameObject:
   m_ObjectHideFlags: 0
@@ -4936,6 +5005,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 3925277641320136127, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: 'lifeIcons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1524405783}
+    - target: {fileID: 3925277641320136127, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: 'lifeIcons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1624541088}
+    - target: {fileID: 3925277641320136127, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: 'lifeIcons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 979503824}
+    - target: {fileID: 3925277641320136127, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: 'lifeIcons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 444812674}
+    - target: {fileID: 3925277641320136127, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
+      propertyPath: 'lifeIcons.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1154473920}
     - target: {fileID: 7109462391593559444, guid: dd6b24b8331625344a62a464ab58fb82, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

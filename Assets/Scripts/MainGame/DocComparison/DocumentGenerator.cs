@@ -37,14 +37,20 @@ public class DocumentGenerator : MonoBehaviour
 
     public void SetDifficulty(int newDifficulty) => difficulty = newDifficulty;
 
-    public void Generate(DocumentView doc)
+    public void Generate(DocumentView doc, DocumentRequest request = null)
     {
-        // 1. sometimes use one you wrote yourself
+        // what the pickup says this paper must be. No pickup means leave it to chance.
+        DocValidity want = request != null ? request.validity : DocValidity.Random;
+
+        // 1. sometimes use one you wrote yourself, but only one that matches what's wanted
         if (handwritten.Count > 0 && Random.value < handwrittenChance)
         {
-            HandwrittenDocument h = handwritten[Random.Range(0, handwritten.Count)];
-            doc.Initialise(h.name + "\n" + h.address + "\n" + h.city, h.isValid, h.type);
-            return;
+            HandwrittenDocument h = PickHandwritten(want);
+            if (h != null)
+            {
+                doc.Initialise(h.name + "\n" + h.address + "\n" + h.city, h.isValid, h.type);
+                return;
+            }
         }
 
         // 2. otherwise build a random, correct document
@@ -57,9 +63,10 @@ public class DocumentGenerator : MonoBehaviour
         EDocumentType type = EDocumentType.Real;
         bool valid = true;
 
-        // 3. sometimes break it. Harder flaws unlock as difficulty rises.
+        // 3. break it if the pickup says so, or by chance when nothing is forced
         float flawChance = baseFlawChance + flawChancePerLevel * difficulty;
-        if (Random.value < flawChance)
+        bool flawed = want == DocValidity.Invalid || (want == DocValidity.Random && Random.value < flawChance);
+        if (flawed)
         {
             valid = false;
             int unlocked = Mathf.Min(5, 1 + difficulty);   // difficulty 0 = only FakeStamp
@@ -95,6 +102,19 @@ public class DocumentGenerator : MonoBehaviour
         doc.Initialise(fullName + "\n" + street + "\n" + city, valid, type);
         Debug.Log("Generated: " + fullName + " | " + street + " | " + city + " | valid = " + valid);
     }
+
+    HandwrittenDocument PickHandwritten(DocValidity want)
+    {
+        var matches = new List<HandwrittenDocument>();
+        foreach (HandwrittenDocument h in handwritten)
+        {
+            if (want == DocValidity.Random || h.isValid == (want == DocValidity.Valid))
+                matches.Add(h);
+        }
+        return matches.Count > 0 ? matches[Random.Range(0, matches.Count)] : null;
+    }
+
+
 
     string Pick(List<string> list)
     {

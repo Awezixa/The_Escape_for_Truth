@@ -4,10 +4,10 @@ public class DocumentCollection : MonoBehaviour
 {
     private bool playerNearby = false;
     [Range(0f, 1f)] public float suspicionWhenSeen = 0.15f;   // fraction of the bar, 0.15 = 15%
+    
+    // what the desk paper made from this pickup must be. Subclasses override it.
+    protected virtual DocValidity Validity => DocValidity.Valid;
 
-
-    // subclasses can override this: should collecting it count towards the level goal?
-    protected virtual bool CountsTowardsGoal => true;
 
     void Update()
     {
@@ -39,10 +39,10 @@ public class DocumentCollection : MonoBehaviour
 
     void collectDocument()
     {
-        if (CountsTowardsGoal) GameManager.Instance.DocumentPickUp();
+        GameManager.Instance.DocumentPickUp(new DocumentRequest(Validity));
 
-        ApplySeenPenalty();   // shared rule, using this document's own number
-        OnCollected(); // function that does differnt things based on type of document collected
+        ApplySeenPenalty();
+        OnCollected();
         Debug.Log("Document Collected!");
         Destroy(gameObject);
     }

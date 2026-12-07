@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,13 +10,18 @@ public enum GameState { Playing, Working, GameOver, Won, Pause }
 
 public class GameManager : MonoBehaviour
 {
-
     public static GameManager Instance;
+    public LossScreen lossScreen;
+
+
+
 
     bool gameOver;
     public int docsCollected;
     public int docsKept;
     public int docsToReview;
+
+    public int reviewLives = 5;
 
     public int docsNeeded = 1;
     
@@ -44,13 +51,10 @@ public class GameManager : MonoBehaviour
     public bool CanSprint => sprintBlocks == 0;
     public bool CanCollect => collectBlocks == 0;
     public int ReviewAvailable => docsToReview + bonusReviews;//everything player can check in papers please, their collected plus bonus from the archive room
+    readonly Queue<DocumentRequest> pending = new Queue<DocumentRequest>();   // collected documents waiting to be dealt
 
 
-    //public GameState State { get; private set; } = GameState.Playing;
-    //public int casesCorrect, casesWrong;
-    //public int maxMistakes = 3;
 
-    //public void SetState(GameState s) => State = s;
 
     void Awake()
     {
@@ -64,13 +68,7 @@ public class GameManager : MonoBehaviour
         if (papersPleaseUI) papersPleaseUI.SetActive(false);   // starts hidden
     }
 
-    public void PlayerCaught()
-    {
-        if (gameOver) return;
-        gameOver = true;
-        Debug.Log("Caught by a guard! Game over. Press R to restart.");
-        Time.timeScale = 0f;   // freezes physics, the guard and the suspicion meter
-    }
+    public void PlayerCaught() => Lose("Caught by a guard!");
 
     void Update()
     {
@@ -93,6 +91,7 @@ public class GameManager : MonoBehaviour
 
         if (working && DocumentManager.instance != null)
             DocumentManager.instance.OpenDesk();
+
     }
 
     // called by DoorKeypadUI when the keypad opens or closes
@@ -109,8 +108,12 @@ public class GameManager : MonoBehaviour
     }
 
     //function that uses the archives docs first then goes into the players docs
-    bool ConsumeReview()
+    bool ConsumeReview(bool fromBonus)
     {
+        if (fromBonus && bonusReviews > 0) { bonusReviews--; return true; }
+        if (!fromBonus && docsToReview > 0) { docsToReview--; return true; }
+
+        // safety net: use whichever pool still has something
         if (bonusReviews > 0) { bonusReviews--; return true; }
         if (docsToReview > 0) { docsToReview--; return true; }
         return false;
@@ -139,32 +142,57 @@ public class GameManager : MonoBehaviour
         gameOver = true;
         Debug.Log("You win!");
     }
-    //public void CaseResolved(bool correct)
-    //{
-    //    if (correct) { casesCorrect++; return; }
-    //    casesWrong++;
-    //    // later: playerSus += 5;
-    //    if (casesWrong >= maxMistakes) { State = GameState.GameOver; Debug.Log("Fired!"); }
-    //}
 
-    public void DocumentPickUp()
+    public void DocumentPickUp(DocumentRequest request)
     {
         docsCollected++;
         docsToReview++;
+        pending.Enqueue(request);
     }
 
+    public DocumentRequest TakePending() => pending.Count > 0 ? pending.Dequeue() : null;
+    public void ReturnPending(DocumentRequest request) => pending.Enqueue(request);
 
-    public bool KeepDocument()
+
+
+    public bool KeepDocument(bool valid, bool fromBonus)
     {
-        if (!ConsumeReview()) return false;
-        docsKept++;
+        if (!ConsumeReview(fromBonus)) return false;
+        if (valid) docsKept++;   // only valid papers count towards the goal
         return true;
     }
 
-    public bool DiscardDocument()
+    public bool DiscardDocument(bool fromBonus) => ConsumeReview(fromBonus);
+
+    public void LoseReviewLife()
     {
-        return ConsumeReview();
+        if (gameOver) return;
+
+        reviewLives = Mathf.Max(0, reviewLives - 1);
+        Debug.Log("Wrong discard! Lives left: " + reviewLives);
+
+        if (reviewLives <= 0) Lose("You discarded too many real documents.");
     }
+
+    void Lose(string reason)
+    {
+        if (gameOver) return;
+
+        SetWorking(false);     // close the desk first. This works because gameOver isn't set yet.
+        gameOver = true;
+        lossScreen.LossMessage(reason);
+        Time.timeScale = 0f;   // freezes physics, guards and the suspicion meter
+    }
+
+
+
+
+
+
+
+
+
+
 
 
     //fucntion to add restriction blocks too a room subclass
