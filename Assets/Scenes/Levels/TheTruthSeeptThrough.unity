@@ -10280,6 +10280,7 @@ MonoBehaviour:
   path: {fileID: 369603254}
   speed: 3.5
   loop: 1
+  clickToPickNode: 0
   clickRadius: 0.5
 --- !u!114 &912037720
 MonoBehaviour:
@@ -10323,6 +10324,8 @@ MonoBehaviour:
   searchTime: 5
   lookAngle: 60
   lookSweeps: 2
+  returnSpeed: 2.5
+  crumbSpacing: 0.5
   patrol: {fileID: 912037719}
   pursue: {fileID: 912037720}
 --- !u!61 &912037722
@@ -10381,6 +10384,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1093680218}
   - component: {fileID: 1093680219}
+  - component: {fileID: 1093680220}
   m_Layer: 3
   m_Name: visual
   m_TagString: Untagged
@@ -10462,6 +10466,24 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1093680220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1093680217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80f1f5047425f4b6aa453788921d15b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWalkAnimator
+  idleSprite: {fileID: 0}
+  walkFrames: []
+  resourcesFolder: PlayerWalk
+  framesPerSecond: 10
+  maxSpeedUp: 2
+  moveThreshold: 0.05
 --- !u!4 &1099464477 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7014362661789047147, guid: 90dbd876754ce1b44a8e104eebde8640, type: 3}
@@ -10568,7 +10590,6 @@ GameObject:
   - component: {fileID: 1197424466}
   - component: {fileID: 1197424467}
   - component: {fileID: 1197424468}
-  - component: {fileID: 1197424469}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -10669,7 +10690,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.9999414, w: -0.010824707}
   m_LocalPosition: {x: 0.87, y: 12.58, z: 0}
-  m_LocalScale: {x: 0.84732723, y: 0.73038805, z: 1}
+  m_LocalScale: {x: 0.79, y: 0.79, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1532522397}
@@ -10739,8 +10760,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.06327911, y: 0.010390155}
-  m_Radius: 2.1060333
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 1.5
 --- !u!114 &1197424468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10765,52 +10786,6 @@ MonoBehaviour:
   throwDistance: 4
   throwSpeed: 7
   momentum: 0.5
---- !u!61 &1197424469
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1197424462}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0.77497435, y: -0.045035362}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.36, y: 5.95}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 3.0007386, y: 4.1059904}
-  m_EdgeRadius: 0
 --- !u!1 &1232445203
 GameObject:
   m_ObjectHideFlags: 0
@@ -11024,7 +10999,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.1633, y: 0.209, z: 1}
+  m_LocalScale: {x: 0.175, y: 0.193, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1197424465}
@@ -11225,9 +11200,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bd1dacb083edd749983c97a13681e83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  lossScreen: {fileID: 0}
   docsCollected: 0
   docsKept: 0
   docsToReview: 0
+  reviewLives: 5
   docsNeeded: 1
   papersPleaseUI: {fileID: 790517381}
 --- !u!1 &1451489570
@@ -12015,11 +11992,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bcaebdd56d1779409b6d8c5f0677726, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
-  SFXSource: {fileID: 1451489572}
+  soundFXObject: {fileID: 0}
   collision: {fileID: 0}
   DoorOpen: {fileID: 0}
-  CameraSweep: {fileID: 0}
+  CameraSeen: {fileID: 0}
   KeypadPress: {fileID: 0}
+  roomTimer: {fileID: 0}
 --- !u!4 &1681563514
 Transform:
   m_ObjectHideFlags: 0

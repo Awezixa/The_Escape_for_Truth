@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class GuardBrain : MonoBehaviour
 {
-    enum State { Patrol, Investigate, Chase, Search }//if need add more states to perform other acctions add here
+    enum State { Patrol, Investigate, Chase, Search, Return }//if need add more states to perform other acctions add here
     /// <summary>
     /// Patrol - Follows waypoints around map
     /// Investigate - For thrown objects and distractions
     /// Chase - chasing the player
     /// Search - if player exits/ escapes chase
+    /// Return - walks back along its own trail to where it left the patrol, so it never cuts through walls
     /// </summary>
 
 
@@ -34,6 +35,10 @@ public class GuardBrain : MonoBehaviour
     public float lookAngle = 60f;     // how far the guard turns to each side
     public int lookSweeps = 2;
 
+    [Header("Returning to patrol")]
+    public float returnSpeed = 2.5f;
+    public float crumbSpacing = 0.5f;   // how often the guard drops a point on its trail while off the patrol
+
     //scripts that guard may need for behaviours
     [SerializeField] WaypointFollow patrol;
     [SerializeField] PursuePlayer pursue;
@@ -47,6 +52,10 @@ public class GuardBrain : MonoBehaviour
     float searchTimer, searchBaseAngle;
     Vector2 investigateTarget;
     float investigateTimer;
+
+    // the route walked since leaving the patrol. Walking it backwards always gets the guard home without hitting a wall.
+    readonly List<Vector2> trail = new List<Vector2>();
+    float guardRadius = 0.3f;   // set from the collider, used to check a shortcut is wide enough
 
     // every active guard, so a noise can reach all of them
     static readonly List<GuardBrain> all = new List<GuardBrain>();
@@ -68,6 +77,9 @@ public class GuardBrain : MonoBehaviour
         if (!patrol) patrol = GetComponent<WaypointFollow>();
         if (!pursue) pursue = GetComponent<PursuePlayer>();
         rb = GetComponent<Rigidbody2D>();
+
+        Collider2D col = GetComponent<Collider2D>();
+        if (col) guardRadius = Mathf.Max(col.bounds.extents.x, col.bounds.extents.y);
 
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p) player = p.transform;
@@ -123,20 +135,38 @@ public class GuardBrain : MonoBehaviour
                 if (shouldChase) { StartChase(); break; }
 
                 LookAround();
-                if (searchTimer <= 0f) SetState(State.Patrol);   // the patrol resumes from its current node
+                if (searchTimer <= 0f) StartReturn();
+                break;
+
+            case State.Return:
+                if (shouldChase) { StartChase(); break; }
+
+                FaceMovement();
+                if (trail.Count == 0) SetState(State.Patrol);   // back where it left the patrol, carry on from its current node
                 break;
         }
 
         lastPos = transform.position;
     }
 
-    // the guard only drives its own movement while investigating
+    // WaypointFollow moves the guard on patrol and PursuePlayer during a chase. The guard moves itself for the rest.
     void FixedUpdate()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
         if (state == State.Investigate)
             rb.linearVelocity = (investigateTarget - rb.position).normalized * investigateSpeed;
-        else if (state == State.Patrol || state == State.Search)
+        else if (state == State.Search)
             rb.linearVelocity = Vector2.zero;
+        else if (state == State.Return)
+            FollowTrailBack();
+
+        // remember where it has been while off the patrol
+        if (state == State.Investigate || state == State.Chase)
+        {
+            if (trail.Count == 0 || Vector2.Distance(trail[trail.Count - 1], rb.position) >= crumbSpacing)
+                trail.Add(rb.position);
+        }
     }
 
     // ---- transitions ----
@@ -144,6 +174,13 @@ public class GuardBrain : MonoBehaviour
     // one place that switches the movement parts on and off
     void SetState(State next)
     {
+        // leaving the patrol: start a new trail from the spot it left
+        if (state == State.Patrol && next != State.Patrol)
+        {
+            trail.Clear();
+            trail.Add(rb.position);
+        }
+
         state = next;
         rb.linearVelocity = Vector2.zero;
 
@@ -166,6 +203,15 @@ public class GuardBrain : MonoBehaviour
         Debug.Log(name + " is looking around");
     }
 
+    void StartReturn()
+    {
+        if (trail.Count == 0) { SetState(State.Patrol); return; }
+
+        SetState(State.Return);
+        ShortcutTrail();
+        Debug.Log(name + " is heading back to its patrol");
+    }
+
     public void Investigate(Vector2 position)
     {
         if (state == State.Chase) return;   // already after the player
@@ -177,6 +223,49 @@ public class GuardBrain : MonoBehaviour
     }
 
     // ---- helpers ----
+
+    // walks to the newest point on the trail, then the one before it, until it is back at the patrol
+    void FollowTrailBack()
+    {
+        if (trail.Count == 0) { rb.linearVelocity = Vector2.zero; return; }
+
+        Vector2 target = trail[trail.Count - 1];
+        Vector2 toTarget = target - rb.position;
+        float step = returnSpeed * Time.fixedDeltaTime;
+
+        if (toTarget.magnitude <= step)
+        {
+            rb.linearVelocity = toTarget / Time.fixedDeltaTime;   // lands on the point this step
+            trail.RemoveAt(trail.Count - 1);
+            ShortcutTrail();
+        }
+        else
+        {
+            rb.linearVelocity = toTarget.normalized * returnSpeed;
+        }
+    }
+
+    // skips any part of the trail it can walk straight past, so it doesn't copy every zig-zag of the chase.
+    // only points with a clear, guard-wide path are used, so it still can't clip a wall.
+    void ShortcutTrail()
+    {
+        for (int i = 0; i < trail.Count - 1; i++)   // oldest point first, the furthest shortcut wins
+        {
+            Vector2 toPoint = trail[i] - rb.position;
+            if (toPoint.sqrMagnitude < 0.0001f || !Physics2D.CircleCast(rb.position, guardRadius, toPoint.normalized, toPoint.magnitude, obstacleMask))
+            {
+                trail.RemoveRange(i + 1, trail.Count - i - 1);
+                return;
+            }
+        }
+    }
+
+    // the guard is solid now, so it may never get within catchDistance. Touching the player during a chase also catches them.
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        if (state != State.Chase || !collision.gameObject.CompareTag("Player")) return;
+        if (GameManager.Instance != null && !GameManager.Instance.IsGameOver) GameManager.Instance.PlayerCaught();
+    }
 
     void FaceMovement()
     {

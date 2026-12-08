@@ -9,19 +9,17 @@ public class LevelExit : MonoBehaviour
 
         GameManager gm = GameManager.Instance;
 
-        if(gm.docsCollected >= gm.docsNeeded)
-        {
-            Debug.Log("Level Passed");
-            unlockNewLevel();
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);// basically checks secen then increases to next when player reaches the scene
-            
-            //pass in build index for level want to change to
-        }
+        // the documents have to be checked and kept at a desk first, collecting them is not enough
         if (gm.docsKept < gm.docsNeeded)
         {
             Debug.Log("You need to keep the document first! (" + gm.docsKept + "/" + gm.docsNeeded + ")");
             return;
         }
+
+        Debug.Log("Level Passed");
+        unlockNewLevel();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);// basically checks secen then increases to next when player reaches the scene
+        //pass in build index for level want to change to
     }
 
     void unlockNewLevel()
