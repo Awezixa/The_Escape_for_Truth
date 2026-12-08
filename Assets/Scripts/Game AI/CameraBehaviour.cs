@@ -35,7 +35,8 @@ public class CameraBehaviour : MonoBehaviour
     //directoin camera looks
     Vector2 forward => Quaternion.Euler(0, 0, angleOffset) * transform.right;
     public float angleOffset = 0f;
-
+    [Range(0f, 1f)] public float alertVolume = 0.6f;
+    AudioSource alertSource;
 
 
 
@@ -51,11 +52,23 @@ public class CameraBehaviour : MonoBehaviour
         if (p) player = p.transform;
         else Debug.LogWarning("CameraBehaviour: no object tagged 'Player' found.");
         obstacleMask = LayerMask.GetMask("Objects", "Throwable");
+
+        if (SoundManager.instance != null)
+            alertSource = SoundManager.instance.CreateLoopSource(SoundManager.instance.CameraSeen, transform, alertVolume);
+        else
+            Debug.LogWarning("CameraBehaviour: no SoundManager in the scene, so there is no alert sound.");
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            if (alertSource && alertSource.isPlaying) alertSource.Pause();
+            return;
+        }
+        if (alertSource && playerDetected) alertSource.UnPause();   // resume after a pause
+
         Sweep();
         DetectPlayer();
     }
@@ -110,9 +123,23 @@ public class CameraBehaviour : MonoBehaviour
         if (seen != playerDetected)
         {
             playerDetected = seen;
-
+            SetAlert(seen);
             Debug.Log(seen ? "Player spotted!" : "Player lost");
         }
+    }
+
+
+    void SetAlert(bool on)
+    {
+        if (!alertSource || !alertSource.clip) return;
+
+        if (on) { if (!alertSource.isPlaying) alertSource.Play(); }
+        else alertSource.Stop();
+    }
+
+    void OnDisable()
+    {
+        if (alertSource) alertSource.Stop();   // don't leave it running if the camera is switched off
     }
 
 

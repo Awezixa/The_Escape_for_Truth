@@ -10467,8 +10467,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4969482967215031306, guid: 64d79ce923239c04ba50740bdef80f25, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 259669454361208588}
+    - target: {fileID: 4969482967215031306, guid: 64d79ce923239c04ba50740bdef80f25, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5004854686514976372, guid: 64d79ce923239c04ba50740bdef80f25, type: 3}
       propertyPath: m_AnchorMax.x

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4101639870749765530}
   - component: {fileID: 3729789928418036512}
-  - component: {fileID: 6718950583518873463}
+  - component: {fileID: 3505816436498126774}
   m_Layer: 0
   m_Name: CameraEntity
   m_TagString: Untagged
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &6718950583518873463
+--- !u!114 &3505816436498126774
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -108,18 +108,19 @@ MonoBehaviour:
   sweepAngle: 45
   sweepSpeed: 30
   sweepDelay: 2
-  viewDistance: 7
+  viewDistance: 6
   fieldOfView: 60
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 0
   playerDetected: 0
-  coneMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  coneMaterial: {fileID: 0}
   coneSegments: 30
   coneSortingOrder: 0
-  normalColour: {r: 0.2681402, g: 1, b: 0, a: 0.25}
+  normalColour: {r: 1, g: 1, b: 0, a: 0.25}
   alertColour: {r: 1, g: 0, b: 0, a: 0.35}
   angleOffset: 0
+  alertVolume: 0.6
 --- !u!1 &7772797406004670468
 GameObject:
   m_ObjectHideFlags: 0

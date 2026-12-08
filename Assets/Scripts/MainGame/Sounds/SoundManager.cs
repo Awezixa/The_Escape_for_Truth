@@ -45,7 +45,17 @@ public class SoundManager : MonoBehaviour
 
     }
 
-
+    // creates a looping source that the caller starts and stops itself
+    public AudioSource CreateLoopSource(AudioClip clip, Transform parent, float volume, float spatialBlend = 0f)
+    {
+        AudioSource src = Instantiate(soundFXObject, parent.position, Quaternion.identity, parent);
+        src.clip = clip;
+        src.volume = volume;
+        src.loop = true;
+        src.playOnAwake = false;
+        src.spatialBlend = spatialBlend;   // 0 = 2D (same volume everywhere), 1 = fades with distance
+        return src;
+    }
 
 
 }
