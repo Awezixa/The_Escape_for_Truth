@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 public class LossScreen : MonoBehaviour
 {
@@ -10,6 +11,23 @@ public class LossScreen : MonoBehaviour
         gameObject.SetActive(true);
         lossReason.text = reason;
     }
+
+    public void RestartLevel()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void Exit()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+
+
+
+
 
 
 

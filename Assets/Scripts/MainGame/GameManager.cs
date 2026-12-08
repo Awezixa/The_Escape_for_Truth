@@ -51,6 +51,12 @@ public class GameManager : MonoBehaviour
     public bool CanSprint => sprintBlocks == 0;
     public bool CanCollect => collectBlocks == 0;
     public int ReviewAvailable => docsToReview + bonusReviews;//everything player can check in papers please, their collected plus bonus from the archive room
+    
+    
+    /// <summary>
+    /// Takes request from doc requests and puts into a queue.
+    /// In the queue when the player goes to work it loads them in the order collected and assigns them whether they are vaild or not based on the kind of document script they have
+    /// </summary>
     readonly Queue<DocumentRequest> pending = new Queue<DocumentRequest>();   // collected documents waiting to be dealt
 
 

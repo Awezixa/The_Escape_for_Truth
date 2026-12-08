@@ -2,6 +2,16 @@ using UnityEngine;
 
 public enum EState { Start, Working, End }
 
+//notes for certain things
+
+//flow for papers please collection and validation
+/// <summary>
+/// 1. PLayer collects a document on the map and addes it to queue - doc manager adds note to it aknowledging whether it is valid or not
+/// 2. Player goes to work/ review the docs and the deal function deals from the queue in order of collection
+/// 3. Discarding or keeping spends the review slots and applies the rules for the papers Keeping (invalid - lose 1 life, valid - docs kept increase)
+/// </summary>
+
+
 public class DocumentManager : MonoBehaviour
 {
     [SerializeField] DocumentView[] documents;   // the papers that can be on the desk at once
@@ -100,6 +110,14 @@ public class DocumentManager : MonoBehaviour
         SelectDefault();
     }
 
+
+
+
+    /// <summary>
+    /// Function that deals the papers when the player goes to work
+    /// Reads the queue and dequese the items based on order they were collected
+    /// In connection with game manager, they know what is valid and not valid and what has what position in queue when dealing
+    /// </summary>
     void Deal(int i)
     {
         // a collected document if there is one waiting, otherwise null (an archive bonus paper)

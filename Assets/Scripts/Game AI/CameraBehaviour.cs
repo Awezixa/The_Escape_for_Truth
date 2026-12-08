@@ -30,11 +30,16 @@ public class CameraBehaviour : MonoBehaviour
     private MeshRenderer coneRenderer;
     private GameObject coneObject;
 
-
+    SoundManager soundManager;
 
     //directoin camera looks
     Vector2 forward => Quaternion.Euler(0, 0, angleOffset) * transform.right;
     public float angleOffset = 0f;
+
+
+
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,11 +59,7 @@ public class CameraBehaviour : MonoBehaviour
         Sweep();
         DetectPlayer();
     }
-    // LateUpdate runs after Update, so the cone follows this frame's sweep rotation
-    //void LateUpdate()
-    //{
-    //    DrawCone();
-    //}
+
 
 
     void Sweep()
@@ -96,8 +97,6 @@ public class CameraBehaviour : MonoBehaviour
         {
             Vector2 toPlayer = (Vector2)player.position - (Vector2)transform.position;
             float dist = toPlayer.magnitude;
-            //GameManager.Instance.playerSus += 2;
-            //Debug.Log("PLayer sus: ");
 
 
             // inside range and inside the cone?
@@ -111,24 +110,10 @@ public class CameraBehaviour : MonoBehaviour
         if (seen != playerDetected)
         {
             playerDetected = seen;
+
             Debug.Log(seen ? "Player spotted!" : "Player lost");
         }
     }
-
-    //void CreateCone()
-    //{
-    //    // a separate, unparented object, so this camera's scale and rotation can't distort the mesh
-    //    coneObject = new GameObject(name + "_VisionCone");
-    //    coneMesh = new Mesh();
-    //    coneObject.AddComponent<MeshFilter>().mesh = coneMesh;
-    //    coneRenderer = coneObject.AddComponent<MeshRenderer>();
-
-    //    coneRenderer.sharedMaterial = coneMaterial != null
-    //        ? coneMaterial
-    //        : new Material(Shader.Find("Sprites/Default"));   // unlit, supports transparency and vertex colour
-
-    //    coneRenderer.sortingOrder = coneSortingOrder;
-    //}
 
 
 
@@ -153,64 +138,6 @@ public class CameraBehaviour : MonoBehaviour
         }
         Gizmos.DrawLine(transform.position, prev);
     }
-
-    //void DrawCone()
-    //{
-    //    int n = Mathf.Max(2, coneSegments);
-    //    Vector3[] verts = new Vector3[n + 2];
-    //    Color[] colours = new Color[n + 2];
-    //    int[] tris = new int[n * 3];
-
-    //    Vector2 origin = transform.position;
-    //    float facing = transform.eulerAngles.z + angleOffset;   // same direction the detection uses
-    //    float start = facing - fieldOfView / 2f;
-    //    Color col = playerDetected ? alertColour : normalColour;
-
-    //    verts[0] = origin;
-    //    colours[0] = col;
-
-    //    for (int i = 0; i <= n; i++)
-    //    {
-    //        float a = (start + fieldOfView * i / n) * Mathf.Deg2Rad;
-    //        Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-
-    //        // shorten this edge if a wall is in the way
-    //        float dist = viewDistance;
-    //        RaycastHit2D hit = Physics2D.Raycast(origin, dir, viewDistance, obstacleMask);
-    //        if (hit.collider != null) dist = hit.distance;
-
-    //        verts[i + 1] = origin + dir * dist;
-    //        colours[i + 1] = col;
-    //    }
-
-    //    for (int i = 0; i < n; i++)
-    //    {
-    //        tris[i * 3] = 0;
-    //        tris[i * 3 + 1] = i + 2;   // clockwise winding so the front face points at the 2D camera
-    //        tris[i * 3 + 2] = i + 1;
-    //    }
-
-    //    coneMesh.Clear();
-    //    coneMesh.vertices = verts;
-    //    coneMesh.colors = colours;
-    //    coneMesh.triangles = tris;
-    //    coneMesh.RecalculateBounds();
-    //}
-
-    //void OnDestroy()
-    //{
-    //    if (coneObject) Destroy(coneObject);
-    //}
-
-
-
-
-
-
-
-
-
-
 
 
 }

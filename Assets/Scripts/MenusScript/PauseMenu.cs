@@ -6,6 +6,7 @@ public class PauseMenu : MonoBehaviour
 {
 
     [SerializeField] GameObject pauseMenu;
+    [SerializeField] GameObject optionsPanel;
 
     public void Pause()
     {
@@ -15,6 +16,7 @@ public class PauseMenu : MonoBehaviour
 
     public void options()
     {
+        optionsPanel.SetActive(true);
         Time.timeScale = 0;
     }
 

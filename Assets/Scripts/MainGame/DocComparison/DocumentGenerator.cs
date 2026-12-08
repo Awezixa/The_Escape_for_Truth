@@ -65,7 +65,8 @@ public class DocumentGenerator : MonoBehaviour
 
         // 3. break it if the pickup says so, or by chance when nothing is forced
         float flawChance = baseFlawChance + flawChancePerLevel * difficulty;
-        bool flawed = want == DocValidity.Invalid || (want == DocValidity.Random && Random.value < flawChance);
+        bool flawed = want == DocValidity.Invalid || (want == DocValidity.Random && Random.value < flawChance); //Deals and makes sure fakes are invalid.
+                                                                                                                // also deals random to bonus papers in archive room
         if (flawed)
         {
             valid = false;
