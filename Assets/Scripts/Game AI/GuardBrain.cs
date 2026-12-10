@@ -29,6 +29,8 @@ public class GuardBrain : MonoBehaviour
     public float investigateSpeed = 3.5f;
     public float arriveDistance = 1f;
     public float investigateTimeout = 8f;   // gives up if it can't get there (a wall in the way)
+    public float blackoutTimeout = 30f;     // how long a guard keeps trying to reach the breaker
+
 
     [Header("Searching")]
     public float searchTime = 5f;     // seconds spent looking around in place
@@ -212,15 +214,24 @@ public class GuardBrain : MonoBehaviour
         Debug.Log(name + " is heading back to its patrol");
     }
 
-    public void Investigate(Vector2 position)
+    public void Investigate(Vector2 position) => Investigate(position, investigateTimeout);
+
+    public void Investigate(Vector2 position, float timeout)
     {
         if (state == State.Chase) return;   // already after the player
 
         investigateTarget = position;
-        investigateTimer = investigateTimeout;
+        investigateTimer = timeout;
         SetState(State.Investigate);
-        Debug.Log(name + " is investigating a noise");
+        Debug.Log(name + " is investigating");
     }
+
+    // the power went out: every guard that isn't already chasing heads for the breaker
+    public static void RespondToBlackout(Vector2 position)
+    {
+        foreach (GuardBrain g in all) g.Investigate(position, g.blackoutTimeout);
+    }
+
 
     // ---- helpers ----
 

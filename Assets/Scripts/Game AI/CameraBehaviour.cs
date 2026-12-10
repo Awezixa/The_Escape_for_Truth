@@ -32,6 +32,12 @@ public class CameraBehaviour : MonoBehaviour
 
     SoundManager soundManager;
 
+    //for power outage
+    [SerializeField] GameObject[] hideWhenUnpowered;   // drag the vision cone child object(s) in
+    bool powered = true;
+
+
+
     //directoin camera looks
     Vector2 forward => Quaternion.Euler(0, 0, angleOffset) * transform.right;
     public float angleOffset = 0f;
@@ -67,6 +73,12 @@ public class CameraBehaviour : MonoBehaviour
             if (alertSource && alertSource.isPlaying) alertSource.Pause();
             return;
         }
+
+        // no power: the camera can't sweep, see or sound the alarm
+        bool hasPower = GameManager.Instance == null || GameManager.Instance.PowerOn;
+        if (hasPower != powered) SetPowered(hasPower);
+        if (!powered) return;
+
         if (alertSource && playerDetected) alertSource.UnPause();   // resume after a pause
 
         Sweep();
@@ -140,6 +152,21 @@ public class CameraBehaviour : MonoBehaviour
     void OnDisable()
     {
         if (alertSource) alertSource.Stop();   // don't leave it running if the camera is switched off
+    }
+
+
+    void SetPowered(bool on)
+    {
+        powered = on;
+
+        if (hideWhenUnpowered != null)
+            foreach (GameObject g in hideWhenUnpowered) if (g) g.SetActive(on);
+
+        if (!on)
+        {
+            playerDetected = false;   // the suspicion meter reads this, so it stops counting this camera
+            SetAlert(false);          // stops the alarm loop
+        }
     }
 
 

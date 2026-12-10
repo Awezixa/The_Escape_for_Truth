@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-public class SoundmIxer : MonoBehaviour
+public class SoundMixer : MonoBehaviour
 {
     [SerializeField] private AudioMixer audioMixer;
 

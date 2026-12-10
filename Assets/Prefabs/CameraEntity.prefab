@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4101639870749765530}
   - component: {fileID: 3729789928418036512}
-  - component: {fileID: 3505816436498126774}
+  - component: {fileID: 7199042834964634581}
   m_Layer: 0
   m_Name: CameraEntity
   m_TagString: Untagged
@@ -93,7 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3505816436498126774
+--- !u!114 &7199042834964634581
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -119,6 +119,8 @@ MonoBehaviour:
   coneSortingOrder: 0
   normalColour: {r: 1, g: 1, b: 0, a: 0.25}
   alertColour: {r: 1, g: 0, b: 0, a: 0.35}
+  hideWhenUnpowered:
+  - {fileID: 7772797406004670468}
   angleOffset: 0
   alertVolume: 0.6
 --- !u!1 &7772797406004670468
@@ -200,7 +202,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   m_Color: {r: 1, g: 0.22334634, b: 0.22334634, a: 0.46666667}

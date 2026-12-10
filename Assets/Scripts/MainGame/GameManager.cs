@@ -13,9 +13,6 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
     public LossScreen lossScreen;
 
-
-
-
     bool gameOver;
     public int docsCollected;
     public int docsKept;
@@ -58,6 +55,13 @@ public class GameManager : MonoBehaviour
     /// In the queue when the player goes to work it loads them in the order collected and assigns them whether they are vaild or not based on the kind of document script they have
     /// </summary>
     readonly Queue<DocumentRequest> pending = new Queue<DocumentRequest>();   // collected documents waiting to be dealt
+
+
+    //for major distraction and maintenance room
+    public bool PowerOn { get; private set; } = true;
+    public Vector2 PowerCutPosition { get; private set; }
+
+
 
 
 
@@ -191,7 +195,21 @@ public class GameManager : MonoBehaviour
     }
 
 
+    //functions for major distraction
+    public void CutPower(Vector2 position)
+    {
+        if (!PowerOn || gameOver) return;
+        PowerOn = false;
+        PowerCutPosition = position;
+        Debug.Log("Power cut");
+    }
 
+    public void RestorePower()
+    {
+        if (PowerOn) return;
+        PowerOn = true;
+        Debug.Log("Power restored");
+    }
 
 
 
