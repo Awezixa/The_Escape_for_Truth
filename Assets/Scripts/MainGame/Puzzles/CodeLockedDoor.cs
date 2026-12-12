@@ -14,6 +14,9 @@ public class CodeLockedDoor : MonoBehaviour
     public string Code => code;
     public Collider2D Blocker => doorBlocker;   // GridPathfinder treats it as a wall while it is enabled
 
+
+    public AudioClip doorOpen; 
+
     void Reset()
     {
         GetComponent<BoxCollider2D>().isTrigger = true;
@@ -52,6 +55,7 @@ public class CodeLockedDoor : MonoBehaviour
             return false;
         }
 
+        SoundManager.Play(doorOpen, transform);
         unlocked = true;
         doorBlocker.enabled = false;
         if (doorSprite != null) doorSprite.enabled = false;

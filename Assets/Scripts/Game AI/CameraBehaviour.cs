@@ -31,6 +31,11 @@ public class CameraBehaviour : MonoBehaviour
     private GameObject coneObject;
 
     SoundManager soundManager;
+    public AudioClip cameraTurnOn;
+    public AudioClip cameraTurnOff;
+
+
+
 
     //for power outage
     [SerializeField] GameObject[] hideWhenUnpowered;   // drag the vision cone child object(s) in
@@ -161,6 +166,8 @@ public class CameraBehaviour : MonoBehaviour
 
         if (hideWhenUnpowered != null)
             foreach (GameObject g in hideWhenUnpowered) if (g) g.SetActive(on);
+
+        SoundManager.Play(on ? cameraTurnOn : cameraTurnOff, transform, 1f);
 
         if (!on)
         {
