@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections;
 public class SoundManager : MonoBehaviour
 {
     [SerializeField] private AudioSource soundFXObject;
@@ -18,8 +18,14 @@ public class SoundManager : MonoBehaviour
     public AudioClip collision;
     public AudioClip DoorOpen;
     public AudioClip CameraSeen;
-    public AudioClip KeypadPress;
+
     public AudioClip roomTimer;
+
+
+
+
+
+
 
     public void PlaySFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
     {
@@ -56,6 +62,43 @@ public class SoundManager : MonoBehaviour
         src.spatialBlend = spatialBlend;   // 0 = 2D (same volume everywhere), 1 = fades with distance
         return src;
     }
+
+
+    // plays only part of a clip: starts 'start' seconds in and stops after 'length' seconds
+    public void PlaySection(AudioClip clip, float start, float length, float volume = 1f, float pitchVariation = 0f)
+    {
+        if (clip == null || soundFXObject == null) return;   // an empty slot means silence, not an error
+
+        start = Mathf.Clamp(start, 0f, Mathf.Max(0f, clip.length - 0.01f));
+        length = Mathf.Min(length, clip.length - start);
+        if (length <= 0f) return;
+
+        AudioSource src = Instantiate(soundFXObject, Vector3.zero, Quaternion.identity);
+        src.clip = clip;
+        src.volume = volume;
+        src.spatialBlend = 0f;   // 2D, so it's the same volume wherever this object is. That's right for UI sounds.
+        src.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+        src.time = start;        // jump to the start of the slice before playing
+        src.Play();
+
+        StartCoroutine(StopAfter(src, length / Mathf.Abs(src.pitch)));   // a lower pitch plays for longer
+    }
+
+    IEnumerator StopAfter(AudioSource src, float seconds)
+    {
+        yield return new WaitForSecondsRealtime(seconds);
+        if (src) Destroy(src.gameObject);   // destroying the object cuts the sound off
+    }
+
+
+
+
+
+
+
+
+
+
 
 
 }

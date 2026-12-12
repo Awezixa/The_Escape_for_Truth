@@ -3784,7 +3784,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3626170018067094600, guid: b8d1c776c54b61b458fa1d15683b5ab6, type: 3}
+  m_Sprite: {fileID: 3626170018067094600, guid: f866f8b293054824b9538933fea87534, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3792,7 +3792,7 @@ SpriteRenderer:
   m_Size: {x: 3.11, y: 3.15}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &679824287
 MonoBehaviour:
@@ -5418,6 +5418,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee3f47b0dad774a059150c7a26ab15a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorKeypadUI
+  KeypadPress: {fileID: 0}
+  wrongCodeClip: {fileID: 0}
+  pressStart: 0
+  pressLength: 0.15
+  pressVolume: 0.8
+  errorVolume: 1
   keypadPanel: {fileID: 286203071}
   displayText: {fileID: 1424726007}
   notePanel: {fileID: 1327265181}
@@ -5697,8 +5703,11 @@ MonoBehaviour:
   arriveDistance: 1
   investigateTimeout: 8
   blackoutTimeout: 30
+<<<<<<< Updated upstream
   nodeReachDistance: 0.3
   routeTimeFactor: 1.5
+=======
+>>>>>>> Stashed changes
   searchTime: 5
   lookAngle: 60
   lookSweeps: 2
@@ -6271,7 +6280,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3626170018067094600, guid: b8d1c776c54b61b458fa1d15683b5ab6, type: 3}
+  m_Sprite: {fileID: 3626170018067094600, guid: f866f8b293054824b9538933fea87534, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6279,7 +6288,7 @@ SpriteRenderer:
   m_Size: {x: 3.11, y: 3.15}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!1 &1161167588
 GameObject:
@@ -10126,7 +10135,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3626170018067094600, guid: b8d1c776c54b61b458fa1d15683b5ab6, type: 3}
+  m_Sprite: {fileID: 3626170018067094600, guid: f866f8b293054824b9538933fea87534, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10134,7 +10143,7 @@ SpriteRenderer:
   m_Size: {x: 3.11, y: 3.15}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &1612333273
 MonoBehaviour:
@@ -10427,7 +10436,6 @@ MonoBehaviour:
   collision: {fileID: 8300000, guid: 51d1e983d3db1f749bd8f52708c3028b, type: 3}
   DoorOpen: {fileID: 0}
   CameraSeen: {fileID: 8300000, guid: 7f851c71f212c4342bca6ae5e65eb8bf, type: 3}
-  KeypadPress: {fileID: 8300000, guid: 5fced47bdce10f64dab7ad015cb11154, type: 3}
   roomTimer: {fileID: 8300000, guid: d7adff12e128b4641bfb188287856506, type: 3}
 --- !u!4 &1691444895
 Transform:

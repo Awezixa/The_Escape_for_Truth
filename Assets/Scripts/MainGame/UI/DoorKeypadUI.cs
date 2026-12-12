@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,6 +7,13 @@ using UnityEngine.EventSystems;
 // The world keeps running while it is open (guards, cameras, suspicion), only the player stands still.
 public class DoorKeypadUI : MonoBehaviour
 {
+    public AudioClip KeypadPress;
+    public AudioClip wrongCodeClip;
+    [SerializeField] float pressStart = 0f;                // seconds into the clip where the click begins
+    [SerializeField] float pressLength = 0.15f;
+    [SerializeField, Range(0f, 1f)] float pressVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] float errorVolume = 1f;
+
     [SerializeField] GameObject keypadPanel;   // keypad image, display and the ten buttons
     [SerializeField] TMP_Text displayText;     // the screen at the top of the keypad
     [SerializeField] GameObject notePanel;     // the collected note, shown while Tab is held
@@ -116,6 +124,10 @@ public class DoorKeypadUI : MonoBehaviour
         enteredCode += digit.ToString();   // a string, so codes like 0427 keep their leading zero
         RefreshDisplay();
 
+
+        if (SoundManager.instance != null)
+            SoundManager.instance.PlaySection(KeypadPress, pressStart, pressLength, pressVolume, 0.05f);
+
         if (enteredCode.Length >= codeLength) CheckCode();
     }
 
@@ -131,6 +143,9 @@ public class DoorKeypadUI : MonoBehaviour
         showingError = true;
         errorUntil = Time.time + errorTime;
 
+
+        if (SoundManager.instance != null && wrongCodeClip != null)
+            SoundManager.instance.PlaySection(wrongCodeClip, 0f, wrongCodeClip.length, errorVolume);
         if (displayText)
         {
             displayText.text = "ERROR";
