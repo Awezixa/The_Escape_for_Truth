@@ -44,6 +44,6 @@ public class DoorCodePickup : MonoBehaviour
         if (gm != null && gm.IsUsingKeypad) return;
 
         if (playerNearby && Time.timeScale != 0f)
-            GUI.Box(new Rect((Screen.width - 300) / 2f, Screen.height - 90, 300, 28), "Press E to pick up the code note");
+            PromptBox.Draw("Press <k>E</k> to pick up the code note", 1);
     }
 }

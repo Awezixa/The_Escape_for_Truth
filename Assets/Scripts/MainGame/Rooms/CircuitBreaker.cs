@@ -48,6 +48,6 @@ public class CircuitBreaker : MonoBehaviour
     void OnGUI()
     {
         if (!playerNearby || !CanUse()) return;
-        GUI.Box(new Rect((Screen.width - 300) / 2f, Screen.height - 55, 300, 28), "Press " + interactKey + " to cut the power");
+        PromptBox.Draw("Press <k>" + interactKey + "</k> to cut the power");
     }
 }

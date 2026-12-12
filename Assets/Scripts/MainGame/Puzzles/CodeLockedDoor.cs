@@ -81,8 +81,7 @@ public class CodeLockedDoor : MonoBehaviour
         if (unlocked || !playerNearby || Time.timeScale == 0f) return;
         if (keypad != null && keypad.IsOpen) return;
 
-        float left = (Screen.width - 300) / 2f;
-        string prompt = hasCode ? "Press E to enter the door code" : "Locked. Find the code note.";
-        GUI.Box(new Rect(left, Screen.height - 55, 300, 28), prompt);
+        PromptBox.Draw(hasCode ? "Press <k>E</k> to enter the door code"
+                               : "Locked. Find the code note to open this door.");
     }
 }

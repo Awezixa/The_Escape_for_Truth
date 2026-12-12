@@ -1,78 +1,93 @@
 using UnityEngine;
 
+// A desk the player can work at. Press F next to it to open the document comparison screen, F again to close it.
+// The screen also closes if the player walks away from the desk, or a room/keypad/game over blocks working.
 public class WorkStation : MonoBehaviour
 {
-    public bool isWorking;
-    private bool playerNearby;
-    private bool wasWorking;
+    public bool isWorking;   // read by SuspicionMeter
 
-    private float workingCD = 10.0f;
-    private float _nextWorkTime;
+    [SerializeField] KeyCode useKey = KeyCode.F;
+    [SerializeField] float closeDistance = 1.5f;   // how far past the desk's use area the player can step before the screen closes
 
-    public bool IsCoolingDown => Time.time < _nextWorkTime;
+    bool playerNearby;
+    Transform player;
+    Collider2D[] areas;
 
+    void Awake()
+    {
+        areas = GetComponents<Collider2D>();
+    }
+
+    void Start()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p) player = p.transform;
+    }
 
     void Update()
     {
-        //kind of have working cooldown for working
-        if (IsCoolingDown) return;
-
-
-        // you can only be working if the player is standing still, holding f (going to change to toggling f) and the game isnt paused or over
-        //can put other restrictions if needed
-        bool working = Time.timeScale != 0f
-               && GameManager.Instance.CanWork
-               && !GameManager.Instance.IsUsingKeypad
-               && playerNearby
-               && Input.GetKey(KeyCode.F)
-               && Input.GetAxisRaw("Horizontal") == 0
-               && Input.GetAxisRaw("Vertical") == 0;
-
-        isWorking = working;
-
         if (Time.timeScale == 0f) return;
+        GameManager gm = GameManager.Instance;
+        if (gm == null) return;
 
-        if (working != wasWorking)
+        if (isWorking)
         {
-            wasWorking = working;
-            GameManager.Instance.SetWorking(working);
-            StartCooldown();
+            // something else (a room restriction, game over) already closed the desk screen
+            if (!gm.IsWorking) { isWorking = false; return; }
+
+            if (Input.GetKeyDown(useKey) || TooFar() || !gm.CanWork || gm.IsUsingKeypad || gm.IsGameOver)
+                SetWorking(false);
+            return;
         }
+
+        if (playerNearby && Input.GetKeyDown(useKey) && gm.CanWork && !gm.IsWorking && !gm.IsUsingKeypad && !gm.IsGameOver)
+            SetWorking(true);
+    }
+
+    void SetWorking(bool working)
+    {
+        isWorking = working;
+        GameManager.Instance.SetWorking(working);
+    }
+
+    // distance from the player to the nearest edge of the desk's use area
+    bool TooFar()
+    {
+        if (player == null) return !playerNearby;
+        if (areas == null || areas.Length == 0) return Vector2.Distance(player.position, transform.position) > closeDistance;
+
+        float nearest = float.MaxValue;
+        foreach (Collider2D area in areas)
+        {
+            if (area == null || !area.enabled) continue;
+            nearest = Mathf.Min(nearest, Vector2.Distance(player.position, area.ClosestPoint(player.position)));
+        }
+        return nearest > closeDistance;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
-        {
-            playerNearby = true;
-        }
+        if (collision.CompareTag("Player")) playerNearby = true;
     }
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
-        {
-            playerNearby = false;
-            isWorking = false;
-        }
+        if (collision.CompareTag("Player")) playerNearby = false;
     }
 
     void OnDisable()
     {
         playerNearby = false;
+        // Update no longer runs once disabled, so close the screen here
+        if (isWorking && GameManager.Instance != null) GameManager.Instance.SetWorking(false);
         isWorking = false;
-
-        // Update no longer runs once disabled, so close the UI here
-        if (wasWorking && GameManager.Instance != null)
-            GameManager.Instance.SetWorking(false);
-        wasWorking = false;
     }
 
-    //need fiure out cooldown implementation
-    private void StartCooldown()
+    void OnGUI()
     {
-        _nextWorkTime = Time.time + workingCD;
+        GameManager gm = GameManager.Instance;
+        if (!playerNearby || isWorking || Time.timeScale == 0f || gm == null) return;
+        if (gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver || !gm.CanWork) return;
+        PromptBox.Draw("Press <k>" + useKey + "</k> to work at the desk");
     }
-
-
 }
