@@ -9,6 +9,8 @@ public class PuzzleDoor : MonoBehaviour
 
     bool isOpen;
 
+    public Collider2D Blocker => doorBlocker;   // GridPathfinder treats it as a wall while it is enabled
+
     void Start()
     {
         if (plates == null || plates.Length == 0)

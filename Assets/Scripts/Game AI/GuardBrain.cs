@@ -31,6 +31,10 @@ public class GuardBrain : MonoBehaviour
     public float investigateTimeout = 8f;   // gives up if it can't get there (a wall in the way)
     public float blackoutTimeout = 30f;     // how long a guard keeps trying to reach the breaker
 
+    [Header("Pathfinding (A*)")]
+    public float nodeReachDistance = 0.3f;     // how close to a route point before heading for the next one
+    public float routeTimeFactor = 1.5f;       // blackout timeout is at least this x route length / investigateSpeed
+
 
     [Header("Searching")]
     public float searchTime = 5f;     // seconds spent looking around in place
@@ -54,6 +58,13 @@ public class GuardBrain : MonoBehaviour
     float searchTimer, searchBaseAngle;
     Vector2 investigateTarget;
     float investigateTimer;
+
+    // the A* route to the investigate target. null = no GridPathfinder in the level, the guard walks straight there.
+    List<Vector2> path;
+    int pathIndex;
+    int pathVersion;            // the pathfinder's Version when the route was made. A door changed if they differ.
+    bool fitTimeoutToRoute;     // the blackout timeout grows with the route length, a noise's timeout stays as it is
+    bool warnedNoRoute;         // so a failing route is reported once, not every frame
 
     // the route walked since leaving the patrol. Walking it backwards always gets the guard home without hitting a wall.
     readonly List<Vector2> trail = new List<Vector2>();
@@ -117,13 +128,19 @@ public class GuardBrain : MonoBehaviour
             case State.Investigate:
                 if (shouldChase) { StartChase(); break; }//for when player breaks line of sight and breaks chase
 
-                Vector2 toTarget = investigateTarget - (Vector2)transform.position;
+                // a door opened or closed since the route was made: plan again from here
+                if (path != null && GridPathfinder.Instance != null && GridPathfinder.Instance.Version != pathVersion)
+                {
+                    PlanRoute();
+                    if (state != State.Investigate) break;   // no route any more, it gave up
+                }
+
                 investigateTimer -= Time.deltaTime;
 
-                if (toTarget.magnitude <= arriveDistance || investigateTimer <= 0f)
+                if (ArrivedAtInvestigateTarget() || investigateTimer <= 0f)
                     StartSearch();
                 else
-                    FaceDirection(toTarget);
+                    FaceMovement();   // look where it walks, not at the target through a wall
                 break;
 
             case State.Chase:
@@ -157,7 +174,7 @@ public class GuardBrain : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
         if (state == State.Investigate)
-            rb.linearVelocity = (investigateTarget - rb.position).normalized * investigateSpeed;
+            rb.linearVelocity = InvestigateDirection() * investigateSpeed;
         else if (state == State.Search)
             rb.linearVelocity = Vector2.zero;
         else if (state == State.Return)
@@ -182,6 +199,8 @@ public class GuardBrain : MonoBehaviour
             trail.Clear();
             trail.Add(rb.position);
         }
+
+        if (next != State.Investigate) path = null;   // the route is only for this investigation
 
         state = next;
         rb.linearVelocity = Vector2.zero;
@@ -216,20 +235,101 @@ public class GuardBrain : MonoBehaviour
 
     public void Investigate(Vector2 position) => Investigate(position, investigateTimeout);
 
-    public void Investigate(Vector2 position, float timeout)
+    // fitTimeoutToRoute: a long route gets more time than 'timeout' (used for the blackout)
+    public void Investigate(Vector2 position, float timeout, bool fitTimeoutToRoute = false)
     {
         if (state == State.Chase) return;   // already after the player
 
         investigateTarget = position;
         investigateTimer = timeout;
+        this.fitTimeoutToRoute = fitTimeoutToRoute;
         SetState(State.Investigate);
-        Debug.Log(name + " is investigating");
+        PlanRoute();
+        if (state == State.Investigate) Debug.Log(name + " is investigating");
     }
 
     // the power went out: every guard that isn't already chasing heads for the breaker
     public static void RespondToBlackout(Vector2 position)
     {
-        foreach (GuardBrain g in all) g.Investigate(position, g.blackoutTimeout);
+        foreach (GuardBrain g in all) g.Investigate(position, g.blackoutTimeout, true);
+    }
+
+    // ---- A* route for Investigate ----
+
+    // asks the level's GridPathfinder for a route from here to the investigate target
+    void PlanRoute()
+    {
+        GridPathfinder pf = GridPathfinder.Instance;
+        path = null;
+        pathIndex = 0;
+        if (pf == null) return;   // no grid in this level: walk straight at the target, as before
+
+        pathVersion = pf.Version;
+        path = pf.FindPath(rb.position, investigateTarget);
+
+        if (path == null)
+        {
+            // no route on the grid. Walking straight is only allowed if a guard-wide body fits along the whole line,
+            // otherwise it would just walk into the wall again
+            if (pf.SegmentClear(rb.position, investigateTarget, guardRadius))
+            {
+                path = new List<Vector2> { investigateTarget };
+            }
+            else
+            {
+                if (!warnedNoRoute)
+                    Debug.LogWarning($"{name}: no route from {rb.position} to {investigateTarget} (walled off, or GridPathfinder clearance too big for a doorway). Searching here instead.", this);
+                warnedNoRoute = true;
+                StartSearch();   // look around where it is, then go back along its trail
+                return;
+            }
+        }
+
+        warnedNoRoute = false;
+
+        float length = RouteLength();
+        if (fitTimeoutToRoute)
+        {
+            float needed = routeTimeFactor * length / Mathf.Max(0.1f, investigateSpeed);
+            investigateTimer = Mathf.Max(investigateTimer, needed);   // the usual timeout is the minimum
+        }
+        Debug.Log($"{name}: A* route of {path.Count} points, {length:0.0} units, {investigateTimer:0.0}s to get there");
+    }
+
+    float RouteLength()
+    {
+        float length = 0f;
+        Vector2 from = rb.position;
+        for (int i = pathIndex; i < path.Count; i++)
+        {
+            length += Vector2.Distance(from, path[i]);
+            from = path[i];
+        }
+        return length;
+    }
+
+    // which way to walk this physics step
+    Vector2 InvestigateDirection()
+    {
+        if (path == null) return (investigateTarget - rb.position).normalized;   // no grid in this level
+
+        // step on to the next point once close enough to the current one
+        while (pathIndex < path.Count && Vector2.Distance(rb.position, path[pathIndex]) <= nodeReachDistance)
+            pathIndex++;
+
+        if (pathIndex >= path.Count) return Vector2.zero;   // at the end of the route
+        return (path[pathIndex] - rb.position).normalized;
+    }
+
+    // with a route, the end of the route counts as arriving, even if the target itself is inside a wall.
+    // arriveDistance only counts on the last stretch, so it can't stop on the wrong side of a wall.
+    bool ArrivedAtInvestigateTarget()
+    {
+        if (path == null)
+            return Vector2.Distance(transform.position, investigateTarget) <= arriveDistance;
+
+        if (pathIndex >= path.Count) return true;
+        return pathIndex == path.Count - 1 && Vector2.Distance(rb.position, path[pathIndex]) <= arriveDistance;
     }
 
 
@@ -241,6 +341,16 @@ public class GuardBrain : MonoBehaviour
         if (trail.Count == 0) { rb.linearVelocity = Vector2.zero; return; }
 
         Vector2 target = trail[trail.Count - 1];
+
+        // a door shut across the trail since the guard walked it: find a way home around it
+        GridPathfinder pf = GridPathfinder.Instance;
+        if (pf != null && pf.CrossesClosedDoor(rb.position, target, guardRadius))
+        {
+            RouteHomeAroundDoor(pf);
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         Vector2 toTarget = target - rb.position;
         float step = returnSpeed * Time.fixedDeltaTime;
 
@@ -263,12 +373,33 @@ public class GuardBrain : MonoBehaviour
         for (int i = 0; i < trail.Count - 1; i++)   // oldest point first, the furthest shortcut wins
         {
             Vector2 toPoint = trail[i] - rb.position;
-            if (toPoint.sqrMagnitude < 0.0001f || !Physics2D.CircleCast(rb.position, guardRadius, toPoint.normalized, toPoint.magnitude, obstacleMask))
+            // with a GridPathfinder the check also sees closed doors and walls on any layer
+            bool clear = GridPathfinder.Instance != null
+                ? GridPathfinder.Instance.SegmentClear(rb.position, trail[i], guardRadius)
+                : !Physics2D.CircleCast(rb.position, guardRadius, toPoint.normalized, toPoint.magnitude, obstacleMask);
+            if (toPoint.sqrMagnitude < 0.0001f || clear)
             {
                 trail.RemoveRange(i + 1, trail.Count - i - 1);
                 return;
             }
         }
+    }
+
+    // swaps the trail for an A* route to where the guard left its patrol (the oldest crumb).
+    // the route is stored backwards, the same way as the trail, so FollowTrailBack walks it unchanged.
+    void RouteHomeAroundDoor(GridPathfinder pf)
+    {
+        List<Vector2> route = pf.FindPath(rb.position, trail[0]);
+        trail.Clear();
+
+        if (route == null)
+        {
+            Debug.LogWarning(name + ": a closed door blocks the way back and there is no way round, rejoining the patrol from here.", this);
+            return;   // an empty trail makes Update switch back to Patrol
+        }
+
+        for (int i = route.Count - 1; i >= 0; i--) trail.Add(route[i]);
+        Debug.Log(name + ": a door closed on its trail, taking a route around it");
     }
 
     // the guard is solid now, so it may never get within catchDistance. Touching the player during a chase also catches them.
@@ -321,5 +452,34 @@ public class GuardBrain : MonoBehaviour
 
         if (Application.isPlaying && state == State.Investigate)
             Gizmos.DrawWireSphere(investigateTarget, 0.4f);
+    }
+
+    // the A* route while investigating (turn off with GridPathfinder > Draw Guard Paths). Scene view only.
+    //   white line = route still to walk, orange = the point it is heading for,
+    //   red = where it was sent, green = the reachable spot the route ends at
+    void OnDrawGizmos()
+    {
+        if (!Application.isPlaying || state != State.Investigate || path == null || path.Count == 0) return;
+        if (GridPathfinder.Instance == null || !GridPathfinder.Instance.DrawGuardPaths) return;
+
+        Gizmos.color = Color.white;
+        Vector3 from = rb.position;
+        for (int i = pathIndex; i < path.Count; i++)
+        {
+            Gizmos.DrawLine(from, path[i]);
+            Gizmos.DrawWireSphere(path[i], 0.12f);
+            from = path[i];
+        }
+
+        if (pathIndex < path.Count)
+        {
+            Gizmos.color = new Color(1f, 0.5f, 0f);
+            Gizmos.DrawSphere(path[pathIndex], 0.18f);
+        }
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(investigateTarget, 0.3f);
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(path[path.Count - 1], 0.45f);
     }
 }

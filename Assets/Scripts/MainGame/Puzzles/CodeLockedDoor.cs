@@ -12,6 +12,7 @@ public class CodeLockedDoor : MonoBehaviour
     bool unlocked;
 
     public string Code => code;
+    public Collider2D Blocker => doorBlocker;   // GridPathfinder treats it as a wall while it is enabled
 
     void Reset()
     {
