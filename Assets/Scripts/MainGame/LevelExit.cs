@@ -18,19 +18,22 @@ public class LevelExit : MonoBehaviour
 
         Debug.Log("Level Passed");
         unlockNewLevel();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);// basically checks secen then increases to next when player reaches the scene
-        //pass in build index for level want to change to
+
+        // next level in the build list; after the last level go back to the main menu (build index 0)
+        int next = SceneManager.GetActiveScene().buildIndex + 1;
+        if (next >= SceneManager.sceneCountInBuildSettings) next = 0;
+        SceneManager.LoadScene(next);
     }
 
     void unlockNewLevel()
     {
-        if(SceneManager.GetActiveScene().buildIndex >= PlayerPrefs.GetInt("ReachedIndex"))
+        // build index 0 is the main menu, so a level's build index is its level number
+        int finishedLevel = SceneManager.GetActiveScene().buildIndex;
+        // only unlock further when this is the furthest level reached, so replaying a level unlocks nothing new
+        if (finishedLevel + 1 > PlayerPrefs.GetInt("UnlockedLevel", 1))
         {
-            PlayerPrefs.SetInt("ReachedInex", SceneManager.GetActiveScene().buildIndex +1);
-            PlayerPrefs.SetInt("UnlockedLevel", PlayerPrefs.GetInt("UnlockedLevel", 1)+1);
+            PlayerPrefs.SetInt("UnlockedLevel", finishedLevel + 1);
             PlayerPrefs.Save();
-
-
         }
     }
 
