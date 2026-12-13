@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -61,8 +60,9 @@ public class GameManager : MonoBehaviour
     public bool PowerOn { get; private set; } = true;
     public Vector2 PowerCutPosition { get; private set; }
 
-
-
+    public AudioClip lossLifeSound;
+    public float lossLifeStart = 0f;       // where the first sound begins
+    public float lossLifeLength = 0.40f;
 
 
 
@@ -181,6 +181,8 @@ public class GameManager : MonoBehaviour
         reviewLives = Mathf.Max(0, reviewLives - 1);
         Debug.Log("Wrong discard! Lives left: " + reviewLives);
 
+
+        SoundManager.instance.PlaySection(lossLifeSound, lossLifeStart, lossLifeLength);
         if (reviewLives <= 0) Lose("You discarded too many real documents.");
     }
 

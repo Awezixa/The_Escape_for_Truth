@@ -6,8 +6,8 @@ public class ThrownObjectNoise : MonoBehaviour
     public float noiseRadius = 8f;       // guards closer than this hear it
     public float minImpactSpeed = 2f;    // soft bumps make no noise
     public float cooldown = 1f;          // stops a bouncing object spamming noises
-    
 
+    public AudioClip collisionSound;
 
 
 
@@ -22,6 +22,8 @@ public class ThrownObjectNoise : MonoBehaviour
         if (Time.time < nextAllowed) return;
         if (c.relativeVelocity.magnitude < minImpactSpeed) return;
 
+
+        SoundManager.Play(collisionSound, transform);
         nextAllowed = Time.time + cooldown;
         GuardBrain.MakeNoise(c.GetContact(0).point, noiseRadius);
     }

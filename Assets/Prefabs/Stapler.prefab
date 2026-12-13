@@ -182,3 +182,4 @@ MonoBehaviour:
   noiseRadius: 8
   minImpactSpeed: 2
   cooldown: 1
+  collisionSound: {fileID: 8300000, guid: 51d1e983d3db1f749bd8f52708c3028b, type: 3}

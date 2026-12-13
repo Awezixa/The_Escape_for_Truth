@@ -63,6 +63,10 @@ public class SoundManager : MonoBehaviour
         return src;
     }
 
+    public static void Play(AudioClip clip, Transform at, float volume = 1f)
+    {
+        if (instance != null) instance.PlaySFXClip(clip, at, volume);
+    }
 
     // plays only part of a clip: starts 'start' seconds in and stops after 'length' seconds
     public void PlaySection(AudioClip clip, float start, float length, float volume = 1f, float pitchVariation = 0f)

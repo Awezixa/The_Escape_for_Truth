@@ -139,6 +139,7 @@ MonoBehaviour:
   path: {fileID: 0}
   speed: 3.5
   loop: 1
+  clickToPickNode: 0
   clickRadius: 0.5
 --- !u!61 &2549585333537684510
 BoxCollider2D:
@@ -205,11 +206,20 @@ MonoBehaviour:
     m_Bits: 256
   chaseThreshold: 0.7
   catchDistance: 1
-  patrol: {fileID: 5455882191302193956}
-  pursue: {fileID: 4854513073249753682}
+  investigateSpeed: 3.5
+  arriveDistance: 1
+  investigateTimeout: 8
+  blackoutTimeout: 30
+  nodeReachDistance: 0.3
+  routeTimeFactor: 1.5
   searchTime: 5
   lookAngle: 60
   lookSweeps: 2
+  returnSpeed: 2.5
+  crumbSpacing: 0.5
+  patrol: {fileID: 5455882191302193956}
+  pursue: {fileID: 4854513073249753682}
+  playerSeen: {fileID: 8300000, guid: 3c9e6728739ca3a48855b798dd3f5ef6, type: 3}
 --- !u!114 &4854513073249753682
 MonoBehaviour:
   m_ObjectHideFlags: 0

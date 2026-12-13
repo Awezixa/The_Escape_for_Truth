@@ -119,6 +119,8 @@ MonoBehaviour:
   coneSortingOrder: 0
   normalColour: {r: 1, g: 1, b: 0, a: 0.25}
   alertColour: {r: 1, g: 0, b: 0, a: 0.35}
+  cameraTurnOn: {fileID: 8300000, guid: 4404e7b323d2b324e8c6ba2761f4eb5c, type: 3}
+  cameraTurnOff: {fileID: 8300000, guid: 697a403954cdc6f4c90a7c5d60abdcd4, type: 3}
   hideWhenUnpowered:
   - {fileID: 7772797406004670468}
   angleOffset: 0

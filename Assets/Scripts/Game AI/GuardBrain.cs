@@ -70,10 +70,21 @@ public class GuardBrain : MonoBehaviour
     readonly List<Vector2> trail = new List<Vector2>();
     float guardRadius = 0.3f;   // set from the collider, used to check a shortcut is wide enough
 
+    //sounds
+    public AudioClip playerSeen;
+    [SerializeField, Range(0f, 1f)] float seenVolume = 0.6f;
+
+
+
+
+
+
     // every active guard, so a noise can reach all of them
     static readonly List<GuardBrain> all = new List<GuardBrain>();
     void OnEnable() => all.Add(this);
     void OnDisable() => all.Remove(this);
+
+
 
     // anything can call this: GuardBrain.MakeNoise(position, radius)
     public static void MakeNoise(Vector2 position, float radius)
@@ -114,7 +125,11 @@ public class GuardBrain : MonoBehaviour
         bool sees = CanSeePlayer();
 
         // seeing the player raises suspicion, at a slower rate than a camera does
-        if (sees && state != State.Chase) meter.SeenByGuard();
+        if (sees && state != State.Chase)
+        {
+            SoundManager.Play(playerSeen, transform, seenVolume);
+            meter.SeenByGuard(); 
+        }
 
         bool shouldChase = sees && meter.suspicion >= chaseThreshold;
 
