@@ -5703,11 +5703,8 @@ MonoBehaviour:
   arriveDistance: 1
   investigateTimeout: 8
   blackoutTimeout: 30
-<<<<<<< Updated upstream
   nodeReachDistance: 0.3
   routeTimeFactor: 1.5
-=======
->>>>>>> Stashed changes
   searchTime: 5
   lookAngle: 60
   lookSweeps: 2
