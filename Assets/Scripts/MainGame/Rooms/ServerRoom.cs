@@ -7,6 +7,11 @@ public class ServerRoom : Room
     public float timeInRoom;
     bool alarmRaised;
 
+    public AudioClip timerSound;
+    public AudioClip alarmSound;
+
+
+
     protected override void Reset()
     {
         base.Reset();
@@ -42,6 +47,7 @@ public class ServerRoom : Room
         alarmRaised = true;   // once per level
         Debug.Log("Sound the alarm!");
         GameManager.Instance.RaiseAlarm(GetComponent<Collider2D>().bounds.center);
+        SoundManager.Play(alarmSound, transform);
     }
 
     protected override void OnPlayerExit()

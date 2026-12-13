@@ -5,7 +5,7 @@ public class CircuitBreaker : MonoBehaviour
 {
     [SerializeField] KeyCode interactKey = KeyCode.E;
     [SerializeField] bool singleUse = true;        // false = the player can cut the power again after it comes back
-    [SerializeField] AudioClip switchSound;        // optional
+    public AudioClip blackOutSound;        // optional
 
     bool playerNearby;
     bool used;
@@ -29,6 +29,7 @@ public class CircuitBreaker : MonoBehaviour
         if (singleUse) used = true;
 
         //sends alert to guard brain where room is to go look for player
+        SoundManager.Play(blackOutSound, transform);
         GameManager.Instance.CutPower(transform.position);
 
         // max out suspicion
@@ -38,8 +39,6 @@ public class CircuitBreaker : MonoBehaviour
         // send the guards
         GuardBrain.RespondToBlackout(transform.position);
 
-        if (SoundManager.instance != null && switchSound)
-            SoundManager.instance.PlaySFXClip(switchSound, transform, 1f);
     }
 
     void OnTriggerEnter2D(Collider2D c) { if (c.CompareTag("Player")) playerNearby = true; }

@@ -24,6 +24,11 @@ public class DocumentManager : MonoBehaviour
     bool[] dealt;                 // dealt[i] = paper i currently holds a document
     DocumentRequest[] source;     // source[i] = the pickup behind paper i, or null for a bonus (archive) paper
 
+    //sounds
+    public AudioClip dsicardSound;
+    public AudioClip keepSound;
+
+
     void Awake()
     {
         if (instance == null) instance = this;
@@ -72,6 +77,8 @@ public class DocumentManager : MonoBehaviour
         Resolve();
 
         if (!wasValid) GameManager.Instance.LoseReviewLife();   // kept a bad one. Delete this line if it should only fail the goal quietly.
+        SoundManager.Play(keepSound, transform);
+
     }
 
     public void ForgetCurrent()
@@ -86,6 +93,7 @@ public class DocumentManager : MonoBehaviour
         Resolve();
 
         if (wasValid) GameManager.Instance.LoseReviewLife();    // threw away a real one
+        SoundManager.Play(dsicardSound, transform);
     }
 
     bool CanDecide()

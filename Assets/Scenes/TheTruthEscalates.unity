@@ -6115,6 +6115,8 @@ MonoBehaviour:
   documents:
   - {fileID: 1223906120}
   generator: {fileID: 846205125}
+  dsicardSound: {fileID: 8300000, guid: f37e36f29c53e43489ea5345f27fb203, type: 3}
+  keepSound: {fileID: 0}
 --- !u!4 &977594027
 Transform:
   m_ObjectHideFlags: 0
@@ -8232,6 +8234,66 @@ MonoBehaviour:
   reviewLives: 5
   docsNeeded: 1
   papersPleaseUI: {fileID: 1223906122}
+  lossLifeSound: {fileID: 8300000, guid: 4514cc9a0adbde947a940be8c31f026d, type: 3}
+  lossLifeStart: 0
+  lossLifeLength: 0.4
+--- !u!1001 &1426318279
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 597210665223979007, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_Name
+      value: SecurityRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -32.77257
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.3264844
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5649347007102200099, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1df50a38288c140488b8e9d0f8a6f96c, type: 3}
 --- !u!1 &1464361651
 GameObject:
   m_ObjectHideFlags: 0
@@ -12963,13 +13025,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2025229567}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -5.799999, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -6.32, z: 0}
   m_LocalScale: {x: 0.67438203, y: 0.72043025, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 553426336}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!61 &2025229569
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13089,7 +13151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CircuitBreaker
   interactKey: 101
   singleUse: 1
-  switchSound: {fileID: 0}
+  blackOutSound: {fileID: 8300000, guid: 3dc31727b9e93e242b93c3eab1e64af8, type: 3}
 --- !u!1 &2028508045
 GameObject:
   m_ObjectHideFlags: 0
@@ -13972,12 +14034,13 @@ SceneRoots:
   - {fileID: 1158156819}
   - {fileID: 679824289}
   - {fileID: 1612333275}
-  - {fileID: 1240248956}
-  - {fileID: 192575629}
   - {fileID: 2096638828}
   - {fileID: 2110709942}
+  - {fileID: 1240248956}
+  - {fileID: 192575629}
   - {fileID: 1626194547}
   - {fileID: 143103031}
   - {fileID: 846205126}
   - {fileID: 553426336}
   - {fileID: 267575610}
+  - {fileID: 1426318279}
