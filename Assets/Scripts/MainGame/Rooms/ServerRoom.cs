@@ -66,7 +66,10 @@ public class ServerRoom : Room
         alarmRaised = true;   // once per level
         StopTimerSound();     // the countdown is over, so the alarm takes over
         Debug.Log("Sound the alarm!");
-        GameManager.Instance.RaiseAlarm(GetComponent<Collider2D>().bounds.center);
+
+        Vector2 centre = GetComponent<Collider2D>().bounds.center;
+        GameManager.Instance.RaiseAlarm(centre);
+        GuardBrain.RespondToAlarm(centre);     
         SoundManager.Play(alarmSound, transform);
     }
 
