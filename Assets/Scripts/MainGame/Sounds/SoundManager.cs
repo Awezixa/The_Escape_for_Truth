@@ -29,6 +29,9 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
     {
+        // an empty sound slot means silence, not an error (a missing clip used to stop the code that called this, e.g. a door never opening)
+        if (audioClip == null || soundFXObject == null || spawnTransform == null) return;
+
         //spawn in game object for sound
         AudioSource audioSource = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
 

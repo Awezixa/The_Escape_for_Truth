@@ -55,10 +55,10 @@ public class CodeLockedDoor : MonoBehaviour
             return false;
         }
 
-        SoundManager.Play(doorOpen, transform);
         unlocked = true;
         doorBlocker.enabled = false;
         if (doorSprite != null) doorSprite.enabled = false;
+        SoundManager.Play(doorOpen, transform);   // after opening, so a sound problem can never keep the door shut
         return true;
     }
 
