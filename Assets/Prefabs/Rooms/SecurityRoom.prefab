@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5649347007102200099}
-  - component: {fileID: 2741861373069119325}
   - component: {fileID: 4009296624353719023}
   - component: {fileID: 7775152630992798361}
   m_Layer: 0
@@ -35,24 +34,6 @@ Transform:
   - {fileID: 8071957536622268367}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2741861373069119325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 597210665223979007}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5974816b69e113f459373be88a61d4c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ServerRoom
-  roomName: Room
-  restrictions: 0
-  gizmoColour: {r: 0, g: 1, b: 1, a: 1}
-  timeLimit: 60
-  resetTimerOnExit: 1
-  timeInRoom: 0
 --- !u!61 &4009296624353719023
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -112,11 +93,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServerRoom
   roomName: Room
-  restrictions: 0
+  restrictions: 1
   gizmoColour: {r: 0, g: 1, b: 1, a: 1}
   timeLimit: 60
   resetTimerOnExit: 1
   timeInRoom: 0
+  timerSound: {fileID: 8300000, guid: d7adff12e128b4641bfb188287856506, type: 3}
+  alarmSound: {fileID: 8300000, guid: 07e12528f8f5b544d8b91117f862a4ab, type: 3}
 --- !u!1 &4385953681382544668
 GameObject:
   m_ObjectHideFlags: 0

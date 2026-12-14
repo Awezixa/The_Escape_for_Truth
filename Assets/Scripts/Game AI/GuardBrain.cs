@@ -30,6 +30,8 @@ public class GuardBrain : MonoBehaviour
     public float arriveDistance = 1f;
     public float investigateTimeout = 8f;   // gives up if it can't get there (a wall in the way)
     public float blackoutTimeout = 30f;     // how long a guard keeps trying to reach the breaker
+    public float alarmTimeout = 30f;   // how long a guard keeps trying to reach the server room alarm
+
 
     [Header("Pathfinding (A*)")]
     public float nodeReachDistance = 0.3f;     // how close to a route point before heading for the next one
@@ -73,7 +75,8 @@ public class GuardBrain : MonoBehaviour
     //sounds
     public AudioClip playerSeen;
     [SerializeField, Range(0f, 1f)] float seenVolume = 0.6f;
-
+    public float seenSoundCooldown = 4f;   // minimum seconds between "player seen" sounds
+    static float nextSeenSound;            // shared by every guard
 
 
 
@@ -127,8 +130,12 @@ public class GuardBrain : MonoBehaviour
         // seeing the player raises suspicion, at a slower rate than a camera does
         if (sees && state != State.Chase)
         {
-            SoundManager.Play(playerSeen, transform, seenVolume);
-            meter.SeenByGuard(); 
+            if (Time.time >= nextSeenSound)
+            {
+                SoundManager.Play(playerSeen, transform, seenVolume);
+                nextSeenSound = Time.time + seenSoundCooldown;
+            }
+            meter.SeenByGuard();   // suspicion still rises every frame, only the sound is limited
         }
 
         bool shouldChase = sees && meter.suspicion >= chaseThreshold;
@@ -268,6 +275,13 @@ public class GuardBrain : MonoBehaviour
     {
         foreach (GuardBrain g in all) g.Investigate(position, g.blackoutTimeout, true);
     }
+
+    // the server room alarm went off: every guard that isn't already chasing walks to the room, the same way as a blackout
+    public static void RespondToAlarm(Vector2 position)
+    {
+        foreach (GuardBrain g in all) g.Investigate(position, g.alarmTimeout, true);
+    }
+
 
     // ---- A* route for Investigate ----
 
