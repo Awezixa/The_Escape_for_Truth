@@ -16,7 +16,8 @@ public class SuspicionMeter : MonoBehaviour
 
     public float guardRiseSpeed = 0.2f;   // camera is 0.4, so a guard is half as fast
 
-
+    public bool noSuspicionGain;   // cheat: suspicion can go down but never up
+    float lastSuspicion;
 
     void Start()
     {
@@ -41,6 +42,9 @@ public class SuspicionMeter : MonoBehaviour
 
         // There is no automatic decrease when the player is hiding.
         suspicion = Mathf.Clamp01(suspicion);
+        // cheat: undo any rise since the last frame, whatever caused it
+        if (noSuspicionGain && suspicion > lastSuspicion) suspicion = lastSuspicion;
+        lastSuspicion = suspicion;
         UpdateSegments();
     }
 
