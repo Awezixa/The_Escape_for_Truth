@@ -147,6 +147,19 @@ public class GameManager : MonoBehaviour
         AlarmRaised?.Invoke(position);
     }
 
+    // the controls and the goal, shown for the first few seconds of every level
+    const float StartHintSeconds = 9f;
+
+    void OnGUI()
+    {
+        if (gameOver || Time.timeScale == 0f || IsWorking || IsUsingKeypad) return;
+        if (Time.timeSinceLevelLoad > StartHintSeconds) return;
+
+        PromptBox.Draw("<k>WASD</k> move     <k>Shift</k> run     <k>E</k> interact     <k>Esc</k> pause", 0);
+        PromptBox.Draw("Find " + docsNeeded + (docsNeeded == 1 ? " real document" : " real documents")
+                       + (docsNeeded == 1 ? ", check it" : ", check them") + " at a desk (<k>F</k>), then reach the exit", 1);
+    }
+
     void Win()
     {
         gameOver = true;

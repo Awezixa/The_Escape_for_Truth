@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class BreakRoom : Room
 {
+    protected override string EnterHint =>
+        "Break room: your suspicion is cleared. No running in here";
+
     //overriding methods for different rooms. Need to adjust each method for each separate room
     protected override void Reset()
     {

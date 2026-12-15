@@ -13,6 +13,8 @@ public class PuzzleDoor : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float soundVolume = 0.8f;
 
     bool isOpen;
+    Transform player;
+    const float HintDistance = 1.6f;   // how close the player has to be to the door to see the hint
 
     public Collider2D Blocker => doorBlocker;   // GridPathfinder treats it as a wall while it is enabled
 
@@ -25,6 +27,9 @@ public class PuzzleDoor : MonoBehaviour
 
     void Start()
     {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p) player = p.transform;
+
         if (plates == null || plates.Length == 0)
             Debug.LogWarning(name + ": no plates assigned, so this door will never open.", this);
         if (doorBlocker == null || doorBlocker.isTrigger)
@@ -45,6 +50,17 @@ public class PuzzleDoor : MonoBehaviour
         }
 
         if (allPressed != isOpen) SetOpen(allPressed);
+    }
+
+    // the door has no handle, so tell the player what opens it
+    void OnGUI()
+    {
+        if (isOpen || player == null || doorBlocker == null || Time.timeScale == 0f) return;
+        GameManager gm = GameManager.Instance;
+        if (gm != null && (gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver)) return;
+
+        if (Vector2.Distance(player.position, doorBlocker.ClosestPoint(player.position)) > HintDistance) return;
+        PromptBox.Draw("No handle. This door opens when something is pushed onto its pressure plate");
     }
 
     void SetOpen(bool open)

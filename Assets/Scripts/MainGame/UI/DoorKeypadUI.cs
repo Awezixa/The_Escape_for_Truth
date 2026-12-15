@@ -172,6 +172,51 @@ public class DoorKeypadUI : MonoBehaviour
         displayText.color = normalTextColour;
     }
 
+    // tells the player how to read the code and how to back out, since neither is on the keypad itself
+    void OnGUI()
+    {
+        if (!IsOpen || Time.timeScale == 0f) return;
+
+        bool noteShowing = notePanel && notePanel.activeSelf;
+        string hint = noteShowing ? "Type the code\non the keypad\n\nLet go of <k>Tab</k>\nto hide the note"
+                                  : "Hold <k>Tab</k>\nto read the code note\n\n<k>Esc</k> to step away";
+
+        // beside the keypad, so it never covers the buttons. Falls back to the bottom on narrow screens.
+        Rect pad = KeypadScreenRect();
+        Vector2 size = PromptBox.Measure(hint);
+        float gap = Screen.height * 0.03f;
+        if (pad.width > 0f && pad.xMax + gap + size.x < Screen.width - gap)
+            PromptBox.DrawAt(hint, new Vector2(pad.xMax + gap, pad.center.y - size.y / 2f));
+        else
+            PromptBox.Draw(hint.Replace("\n\n", "     ").Replace("\n", " "));
+    }
+
+    // the keypad's area on screen in GUI coordinates (0,0 = top left), from all its visible graphics
+    Rect KeypadScreenRect()
+    {
+        if (!keypadPanel) return Rect.zero;
+        Canvas canvas = keypadPanel.GetComponentInParent<Canvas>();
+        Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+
+        bool any = false;
+        Vector2 min = Vector2.zero, max = Vector2.zero;
+        var corners = new Vector3[4];
+        foreach (UnityEngine.UI.Graphic g in keypadPanel.GetComponentsInChildren<UnityEngine.UI.Graphic>())
+        {
+            if (notePanel && g.transform.IsChildOf(notePanel.transform)) continue;
+            g.rectTransform.GetWorldCorners(corners);
+            foreach (Vector3 c in corners)
+            {
+                Vector2 p = RectTransformUtility.WorldToScreenPoint(cam, c);
+                if (!any) { min = max = p; any = true; }
+                min = Vector2.Min(min, p);
+                max = Vector2.Max(max, p);
+            }
+        }
+        if (!any) return Rect.zero;
+        return Rect.MinMaxRect(min.x, Screen.height - max.y, max.x, Screen.height - min.y);
+    }
+
     // if this object is switched off or the scene unloads, never leave the player stuck
     void OnDisable()
     {

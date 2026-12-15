@@ -7,6 +7,9 @@ public class ServerRoom : Room
     public float timeInRoom;
     bool alarmRaised;
 
+    protected override string EnterHint => alarmRaised ? null
+        : "Security room: suspicion maxed. The alarm goes off in " + Mathf.CeilToInt(timeLimit) + " seconds";
+
     [Header("Sounds")]
     public AudioClip timerSound;                    // loops while the player is inside and the countdown is running
     public AudioClip alarmSound;
@@ -52,7 +55,7 @@ public class ServerRoom : Room
         if (gm == null) return;
 
         timeInRoom += Time.deltaTime;   // Time.deltaTime is 0 while paused
-        gm.SetRoomTimer(roomName, Mathf.Max(0f, timeLimit - timeInRoom));
+        gm.SetRoomTimer("Alarm in", Mathf.Max(0f, timeLimit - timeInRoom));
 
         // the loop plays faster as time runs out (1x at the start, 1.5x at the end)
         if (speedUpAsTimeRunsOut && timerSource != null)

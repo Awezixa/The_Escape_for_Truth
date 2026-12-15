@@ -21,6 +21,16 @@ public class DocumentCollection : MonoBehaviour
         }
     }
 
+    void OnGUI()
+    {
+        GameManager gm = GameManager.Instance;
+        if (!playerNearby || Time.timeScale == 0f || gm == null) return;
+        if (gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver) return;
+
+        PromptBox.Draw(gm.CanCollect ? "Press <k>E</k> to take the document"
+                                     : "You can't take documents in this room");
+    }
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))

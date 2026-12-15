@@ -11,6 +11,8 @@ public class MaintenanceRoom : Room
     readonly List<Collider2D> hits = new List<Collider2D>();
     float outageTime;
 
+    protected override string EnterHint => "Maintenance room: no working or taking documents in here";
+
 
 
     protected override void Reset()

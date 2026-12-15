@@ -13,6 +13,8 @@ public class LevelExit : MonoBehaviour
         if (gm.docsKept < gm.docsNeeded)
         {
             Debug.Log("You need to keep the document first! (" + gm.docsKept + "/" + gm.docsNeeded + ")");
+            // the player spawns inside the exit lift, so only warn once they come back to it later
+            playerBlocked = Time.timeSinceLevelLoad > 2f;
             return;
         }
 
@@ -23,6 +25,25 @@ public class LevelExit : MonoBehaviour
         int next = SceneManager.GetActiveScene().buildIndex + 1;
         if (next >= SceneManager.sceneCountInBuildSettings) next = 0;
         SceneManager.LoadScene(next);
+    }
+
+    bool playerBlocked;   // the player is standing in the exit without enough documents
+
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player")) playerBlocked = false;
+    }
+
+    // without this the exit just does nothing, and the player can't tell why
+    void OnGUI()
+    {
+        GameManager gm = GameManager.Instance;
+        if (!playerBlocked || Time.timeScale == 0f || gm == null || gm.IsGameOver) return;
+
+        int missing = gm.docsNeeded - gm.docsKept;
+        if (missing <= 0) return;
+        PromptBox.Draw("You can't leave yet. Keep " + missing + (missing == 1 ? " real document" : " real documents")
+                       + " at a desk first (<k>F</k>)");
     }
 
     void unlockNewLevel()

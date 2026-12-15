@@ -23,6 +23,7 @@ public class grabAndThrow : MonoBehaviour
     public float momentum = 0.5f;
 
     private Rigidbody2D playerRb;
+    private GameObject lookingAt;   // the grabbable thing in front of the player this frame, for the hint
 
     private void Start()
     {
@@ -52,6 +53,7 @@ void Update()
         Vector2 origin = (Vector2)transform.position + dir * 0.6f;
         RaycastHit2D hitInfo = Physics2D.CircleCast(origin, 0.4f, dir, rayDistance, grabMask);
         Debug.DrawRay(origin, dir * rayDistance, hitInfo.collider != null ? Color.green : Color.red);
+        lookingAt = hitInfo.collider != null ? hitInfo.collider.gameObject : null;
 
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -136,6 +138,24 @@ void Update()
         grabbedRb.linearVelocity = displacement.normalized * throwSpeed;
 
         ClearGrab();
+    }
+
+    // tells the player what E and T do, since nothing in the world says it
+    void OnGUI()
+    {
+        GameManager gm = GameManager.Instance;
+        if (Time.timeScale == 0f || gm == null || gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver) return;
+
+        if (grabbedObject != null)
+        {
+            PromptBox.Draw(isThrowable ? "Press <k>T</k> to throw it and make a noise"
+                                       : "Walk to push it     Press <k>E</k> to let go", 1);
+            return;
+        }
+
+        if (lookingAt == null) return;
+        if (lookingAt.CompareTag(ThrowableTag)) PromptBox.Draw("Press <k>E</k> to pick it up", 1);
+        else if (lookingAt.CompareTag(MoveableTag)) PromptBox.Draw("Press <k>E</k> to grab it", 1);
     }
 
     // where the held object should sit: in front of the player, but never inside a wall

@@ -13,6 +13,11 @@ public class Room : MonoBehaviour
     public Color gizmoColour = Color.cyan;
     protected bool playerInside;// flag to know and check if player is inside a room
 
+    // a short message shown for a few seconds when the player walks in, so the room's rules aren't a surprise
+    protected virtual string EnterHint => null;
+    const float HintSeconds = 6f;
+    float hintUntil;
+
 
 
     protected virtual void Reset()
@@ -25,7 +30,18 @@ public class Room : MonoBehaviour
     {
         if (!c.CompareTag("Player") || playerInside) return;
         playerInside = true;
+        hintUntil = Time.time + HintSeconds;
         OnPlayerEnter();
+    }
+
+    void OnGUI()
+    {
+        if (!playerInside || Time.time > hintUntil || Time.timeScale == 0f) return;
+        GameManager gm = GameManager.Instance;
+        if (gm == null || gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver) return;
+
+        string hint = EnterHint;
+        if (!string.IsNullOrEmpty(hint)) PromptBox.Draw(hint, 1);
     }
 
     //function to turn off restrictions when player outside the room

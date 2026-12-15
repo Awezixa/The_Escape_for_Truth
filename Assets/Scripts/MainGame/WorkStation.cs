@@ -86,7 +86,18 @@ public class WorkStation : MonoBehaviour
     void OnGUI()
     {
         GameManager gm = GameManager.Instance;
-        if (!playerNearby || isWorking || Time.timeScale == 0f || gm == null) return;
+        if (Time.timeScale == 0f || gm == null) return;
+
+        // at the desk: how to judge the papers and how to get back up
+        if (isWorking && gm.IsWorking)
+        {
+            PromptBox.DrawBottomRight(gm.ReviewAvailable > 0
+                ? "Check each paper against the sticky notes\nPress <k>" + useKey + "</k> to leave the desk"
+                : "Nothing to check yet. Go and collect documents\nPress <k>" + useKey + "</k> to leave the desk");
+            return;
+        }
+
+        if (!playerNearby || isWorking) return;
         if (gm.IsWorking || gm.IsUsingKeypad || gm.IsGameOver || !gm.CanWork) return;
         PromptBox.Draw("Press <k>" + useKey + "</k> to work at the desk");
     }

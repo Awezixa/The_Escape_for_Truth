@@ -7,6 +7,17 @@ public class ArchiveRoom : Room
 
     int remaining;
 
+    protected override string EnterHint
+    {
+        get
+        {
+            GameManager gm = GameManager.Instance;
+            int extra = gm != null ? gm.bonusReviews : 0;
+            if (extra <= 0) return null;
+            return "Archive: " + extra + (extra == 1 ? " extra paper" : " extra papers") + " to check at the desk in here (<k>F</k>)";
+        }
+    }
+
     void Awake()
     {
         remaining = extraDocuments;
